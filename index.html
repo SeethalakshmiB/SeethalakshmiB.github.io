@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My WordPress-like Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <img src="images/logo.png" alt="Logo" class="logo">
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to My Website</h1>
+      <p>This is a simple static website hosted on GitHub Pages.</p>
+    </section>
+
+    <section class="blog-posts">
+      <article>
+        <h2>Blog Post 1</h2>
+        <p>This is the content of the first blog post.</p>
+        <a href="#" class="read-more">Read More</a>
+      </article>
+      <article>
+        <h2>Blog Post 2</h2>
+        <p>This is the content of the second blog post.</p>
+        <a href="#" class="read-more">Read More</a>
+      </article>
+    </section>
+
+    <section class="payment">
+      <h2>Support Us</h2>
+      <p>If you find this website helpful, consider supporting us with a small donation.</p>
+      <button id="donate-button">Donate Now</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2023 My Website. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Stripe Payment Integration -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="script.js"></script>
+</body>
+</html>
