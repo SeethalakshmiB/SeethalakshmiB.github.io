@@ -10,7 +10,7 @@
 </head>
 <body>
 <header class="wrap">
-<nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#experience">Experience</a><a href="#hackathons">Hackathons</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hero">
 <div>
 <h1>Seethalakshmi B</h1>
@@ -27,14 +27,27 @@
 <ol class="jobs">
 <li><p class="when">Nov 2025 – Jun 2026</p><div><h3>Lead Engineer, Airflow and Ansible</h3><p class="org">International entertainment company</p><ul><li>Developed Airflow DAGs and Ansible automation for Cisco infrastructure operations.</li><li>Migrated network image upgrade (SWIM) automation from Itential to Ansible and Airflow for IOS, IOS-XE and NX-OS devices.</li><li>Worked with engineering and client teams to resolve complex production issues.</li></ul></div></li>
 <li><p class="when">Oct 2022 – Jun 2025</p><div><h3>Senior DevOps Engineer</h3><p class="org">International entertainment company</p><ul><li>Migrated more than 200 business-critical applications to the Anthos Kubernetes platform.</li><li>Led the move from Jenkins to GitHub Actions and implemented GitOps deployments with ArgoCD.</li><li>Built reusable platform automation in Go, Python and Terraform.</li><li>Developed and maintained Gatekeeper, an internal app for temporary AWS access, across its Node.js frontend and Spring Boot backend.</li><li>Implemented monitoring with Grafana, New Relic, Sumo Logic and CloudWatch.</li></ul></div></li>
-<li><p class="when">May 2021 – Oct 2022</p><div><h3>DevOps Engineer</h3><p class="org">International entertainment company</p><ul><li>Managed enterprise Chef infrastructure across multiple AWS accounts, and extended cookbooks to support Ubuntu and Red Hat.</li><li>Deployed, upgraded and maintained Apache Airflow on Kubernetes.</li><li>Created reusable Terraform modules that sped up cloud migration projects.</li></ul></div></li>
+<li><p class="when">May 2021 – Oct 2022</p><div><h3>DevOps Engineer</h3><p class="org">International entertainment company</p><ul><li>Managed enterprise Chef infrastructure across multiple AWS accounts, and extended cookbooks to support Ubuntu and Red Hat.</li><li>Deployed, upgraded and maintained Apache Airflow on Kubernetes.</li><li>Created reusable Terraform modules, including one that helped database teams move Oracle servers from on-premises to AWS.</li></ul></div></li>
 <li><p class="when">Nov 2020 – Feb 2021</p><div><h3>Security pipeline developer</h3><p class="org">Investment management company</p><ul><li>Automated BurpSuite and WebInspect security scans of web and API targets with Python and Bitbucket Pipelines.</li><li>Developed a Java plugin that parses Burp reports and publishes them to Fortify SSC.</li></ul></div></li>
-<li><p class="when">Jun 2020 – Feb 2021</p><div><h3>Cloud Engineer</h3><p class="org">Electric utility company</p><ul><li>Architected and managed AWS infrastructure across multiple accounts, VPCs and regions.</li><li>Built CI/CD pipelines with CodePipeline, CodeBuild, Maven and Elastic Beanstalk.</li><li>Automated operational recovery with Lambda, CloudWatch Events and SNS.</li></ul></div></li>
+<li><p class="when">Jun 2020 – Feb 2021</p><div><h3>Cloud Engineer</h3><p class="org">Electric utility company</p><ul><li>Architected and managed AWS infrastructure across multiple accounts, VPCs and regions.</li><li>Built CI/CD pipelines with CodePipeline, CodeBuild, Maven and Elastic Beanstalk.</li><li>Built data pipeline infrastructure with CloudFormation, Firehose, EMR and Redshift.</li><li>Automated reruns of failed EMR jobs with Lambda and CloudWatch Events, and sent health and build alerts to Slack.</li></ul></div></li>
 <li><p class="when">Jun 2019 – Dec 2019</p><div><h3>Software Engineer</h3><p class="org">Procurement software company</p><ul><li>Developed backend features with JSP and Servlets, and optimized database queries.</li><li>Built Selenium automation that improved test coverage.</li></ul></div></li>
 </ol>
 <h3 class="edu">Education</h3>
-<p>B.E. Computer Science Engineering, SSN College of Engineering, Chennai, 2015 – 2019</p>
+<p>B.E. Computer Science Engineering, SSN College of Engineering, Chennai, 2015 – 2019. Awarded a merit scholarship.</p>
+<h3 class="edu">Awards</h3>
+<p>Above and Beyond Award (company-wide), and the Spot Award three times for project work.</p>
 </section>
+<section id="hackathons"><div class="wrap">
+<h2>Hackathons</h2>
+<div class="hacks">
+<article><h3>Idlescout</h3><p class="org">Cloud resource monitoring app, built in 4 days, Oct 2023</p>
+<p>Finds idle EC2 servers and RDS databases and works out what they cost.</p>
+<ul><li>Collects and analyzes usage data from AWS CloudWatch.</li><li>Shows usage trends in charts, and sends alerts and reports on wasted spend.</li><li>Built with Python (Flask, Pandas, NumPy) and Angular.</li></ul></article>
+<article><h3>Optimon</h3><p class="org">AWS cleanup Slackbot, built in 2 days, Sept 2023</p>
+<p>Helps teams clear out forgotten servers, especially in sandbox AWS accounts.</p>
+<ul><li>Reminds owners in Slack about the servers they have running.</li><li>Asks whether to keep or delete each one, and deletes it directly from Slack.</li></ul></article>
+</div>
+</div></section>
 <section id="projects" class="wrap">
 <h2>Projects</h2>
 <ul class="projects">
@@ -61,11 +74,11 @@
 <h2>Skills</h2>
 <dl>
 <div style="--c:#2f62c9"><dt>Cloud</dt><dd>AWS, Google Cloud, Azure</dd></div>
-<div style="--c:#0f8a78"><dt>Containers and infrastructure</dt><dd>Kubernetes, Docker, Terraform, Terragrunt, CloudFormation, Ansible, Chef, HashiCorp Vault, Vagrant</dd></div>
-<div style="--c:#b3401f"><dt>CI/CD and delivery</dt><dd>Jenkins, GitHub Actions, ArgoCD, AWS CodePipeline, Bitbucket, Gradle, Apache Maven, Jira</dd></div>
+<div style="--c:#0f8a78"><dt>Containers and infrastructure</dt><dd>Kubernetes, Docker, Terraform, Terragrunt, Terratest, Helm, CloudFormation, Ansible, Chef, HashiCorp Vault, Vagrant</dd></div>
+<div style="--c:#b3401f"><dt>CI/CD and delivery</dt><dd>Jenkins, GitHub Actions, ArgoCD, AWS CodePipeline, Bitbucket, Gradle, Apache Maven, Selenium, Jira</dd></div>
 <div style="--c:#7a4a12"><dt>Servers and monitoring</dt><dd>Nginx, Apache Tomcat, Grafana, New Relic, Sumo Logic, CloudWatch, Apache Airflow</dd></div>
-<div style="--c:#8a1fb0"><dt>Languages and scripting</dt><dd>Go, Python, Java, JavaScript, TypeScript, Apache Groovy, C, C++, PHP, Shell Script, PowerShell, Windows Terminal, YAML</dd></div>
-<div style="--c:#b3264a"><dt>Web</dt><dd>Angular, Angular.js, Django, Flask, Bootstrap, HTML5, CSS3</dd></div>
+<div style="--c:#8a1fb0"><dt>Languages and scripting</dt><dd>Go, Python, Java, JavaScript, TypeScript, Ruby, Apache Groovy, C, C++, PHP, Shell Script, PowerShell, Windows Terminal, YAML</dd></div>
+<div style="--c:#b3264a"><dt>Web</dt><dd>Angular, Angular.js, Node.js, Spring Boot, Django, Flask, Bootstrap, HTML5, CSS3</dd></div>
 <div style="--c:#3d7a12"><dt>Databases</dt><dd>Postgres, MySQL, MongoDB, Amazon DynamoDB, Redis</dd></div>
 <div style="--c:#9a6500"><dt>Data</dt><dd>NumPy, Pandas, scikit-learn</dd></div>
 </dl>
