@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coconut, crops and export</title>
+<meta name="claude:search" content="A three-part farm and trade planner in English and Tamil: coconut varieties, the native tall naattu coconut and care for sandy soil, dry-land trees, spices, flowers and herbs with a per-acre investment and break-even calculator, and a step-by-step guide to exporting rice and edible oil from India to the UAE with a container profit calculator. Illustrated with coconut palms on sand and a cargo ship on the sea, in leaf green, sand and sea blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5efe0,#0f1d18);--card:light-dark(#fffcf4,#172a23);--ink:light-dark(#18261e,#ecefe3);--mute:light-dark(#5b6a5f,#a2b0a4);
+--line:light-dark(#e0d6bd,#2a4238);--leaf:light-dark(#2d6a38,#86c792);--sea:light-dark(#0d6680,#6cc0d6);--acc:light-dark(#c8431f,#ff8a63);
+--sand:light-dark(#ead9ad,#3a3424);--soft:light-dark(#e9f1e3,#1c3329)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Catamaran,'Noto Sans Tamil',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}h3{font-size:20px}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:var(--sea)}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:is(button,select,input,a,summary,label):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--leaf);color:light-dark(#fff,#0f1d18);padding:10px max(5vw,16px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:20px;line-height:1.1}.brand small{display:block;font-weight:400;font-size:14px;opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:light-dark(#fff,#0f1d18);color:var(--leaf)}
+.hero{position:relative;background:linear-gradient(light-dark(#fbd9a0,#1b2d3a),light-dark(#fdf0d2,#263b3f))}
+.hero svg{display:block;width:100%;height:clamp(200px,34vw,380px)}
+.hero .cap{position:absolute;left:max(5vw,16px);top:clamp(16px,3vw,40px);max-width:min(560px,70%)}
+.hero .cap p{font-size:clamp(15px,1.8vw,18px);color:light-dark(#3b3a2a,#d8dccf);margin:.5em 0 0}
+section[hidden]{display:none}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin-bottom:2px}.ta{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--leaf);margin:6px 6px 0 0}
+.tag.hot{background:light-dark(#fde3d8,#43251c);color:var(--acc)}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1;color:var(--leaf)}
+.row{display:flex;gap:10px;align-items:center}
+.meter{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--leaf)}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+ul.tick{padding-left:0;list-style:none;margin:0}ul.tick li{padding:8px 0 8px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.tick li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--leaf)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.months div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.months b{display:block;color:var(--sea)}
+.months .rain{background:light-dark(#e2f0f4,#16303a)}
+.warn{background:light-dark(#fde9df,#3a231b);border:1px solid light-dark(#f2b9a2,#6b3a2a);border-radius:14px;padding:14px 16px}
+.warn h3{color:var(--acc)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.years{display:grid;gap:6px;margin-top:10px}
+.yr{display:grid;grid-template-columns:4.5em minmax(0,1fr) 7em;gap:8px;align-items:center;font-size:15px}
+.yr .bar{height:18px;position:relative;background:var(--line);border-radius:4px}
+.yr .bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.yr .v{text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:12px 0}
+.stats div{background:var(--soft);border-radius:12px;padding:12px}.stats span{display:block;font-size:14px;color:var(--mute)}
+.stats b{font-size:24px;line-height:1.1}
+.neg{color:var(--acc)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps input{width:26px;height:26px;min-height:0;margin:4px 0 0 6px;accent-color:var(--leaf)}
+ol.steps li.done strong{text-decoration:line-through;color:var(--mute)}
+.split{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800}
+.lang{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}.chips button[aria-pressed=true]{background:var(--leaf);color:light-dark(#fff,#0f1d18);border-color:var(--leaf)}
+:root[lang=ta] h1{font-size:clamp(26px,4.2vw,40px)}:root[lang=ta] h2{font-size:clamp(21px,3vw,30px)}
+footer{background:var(--leaf);color:light-dark(#fff,#0f1d18);font-size:14px}
+footer a{color:inherit}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.hero .cap{max-width:92%}}
+@media(prefers-reduced-motion:no-preference){.sway{transform-origin:bottom;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{to{transform:rotate(1.6deg)}}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><span data-t="brand">Farm and trade planner</span><small data-t="place">Kanchipuram, Tamil Nadu</small></div>
+ <nav aria-label="Sections">
+  <a href="#coconut" id="n-coconut" data-t="tCoco">Coconut</a>
+  <a href="#dryland" id="n-dryland" data-t="tDry">Dry plants</a>
+  <a href="#export" id="n-export" data-t="tExp">Export to UAE</a>
+ </nav>
+ <button class="lang" id="lang" type="button">தமிழ்</button>
+</div></header>
+
+<div class="hero">
+ <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fa8"/><stop offset="1" stop-color="#0d5f78"/></linearGradient>
+   <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd49a"/><stop offset="1" stop-color="#d6b46c"/></linearGradient>
+   <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#8a5d33"/><stop offset="1" stop-color="#5d3c1f"/></linearGradient>
+  </defs>
+  <circle cx="980" cy="120" r="58" fill="#f7b545"/><circle cx="980" cy="120" r="82" fill="#f7b545" opacity=".22"/>
+  <rect x="0" y="238" width="1200" height="60" fill="url(#sea)"/>
+  <path d="M0 250h1200" stroke="#9fd6e2" stroke-width="2" opacity=".5"/>
+  <g transform="translate(760 205)">
+   <path d="M0 28h190l-18 22H14z" fill="#1d3640"/>
+   <rect x="22" y="6" width="30" height="22" fill="#c8431f"/><rect x="54" y="6" width="30" height="22" fill="#2d6a38"/><rect x="86" y="6" width="30" height="22" fill="#e0a52f"/><rect x="118" y="10" width="30" height="18" fill="#0d6680"/>
+   <rect x="150" y="-10" width="22" height="38" fill="#e8e3d4"/><rect x="156" y="-4" width="10" height="5" fill="#1d3640"/>
+  </g>
+  <text x="836" y="278" font-family="Catamaran,sans-serif" font-size="15" fill="#dff1f5" data-t="svgShip">Chennai port to UAE</text>
+  <path d="M0 290 C200 262 380 282 560 276 S900 268 1200 286 V380 H0z" fill="url(#sand)"/>
+  <path d="M0 330 C240 312 520 334 760 322 S1060 318 1200 330 V380 H0z" fill="#c99f56" opacity=".55"/>
+  <g transform="translate(150 316)"><ellipse cx="10" cy="4" rx="80" ry="10" fill="#7a5a2a" opacity=".25"/>
+   <g class="sway"><path d="M0 0 C6 -80 20 -150 48 -214" stroke="url(#trunk)" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <g transform="translate(48 -214)" fill="#2d6a38"><path d="M0 0 C-50 -30 -110 -10 -140 30 C-100 0 -50 -6 0 0z"/><path d="M0 0 C40 -40 110 -30 140 10 C100 -14 50 -12 0 0z"/><path d="M0 0 C-10 -50 -60 -80 -100 -70 C-60 -60 -20 -40 0 0z"/><path d="M0 0 C20 -54 80 -76 110 -60 C70 -54 30 -30 0 0z" fill="#3f8a4b"/><path d="M0 0 C-30 10 -70 50 -76 96 C-50 50 -24 20 0 0z" fill="#245a2e"/><path d="M0 0 C30 10 70 46 80 90 C54 50 28 22 0 0z" fill="#245a2e"/><circle cx="-8" cy="8" r="9" fill="#8a6a1e"/><circle cx="8" cy="10" r="9" fill="#6f5416"/><circle cx="0" cy="18" r="9" fill="#9a7a2a"/></g></g></g>
+  <g transform="translate(330 300) scale(.72)"><g class="sway"><path d="M0 0 C-4 -80 -14 -150 -36 -214" stroke="url(#trunk)" stroke-width="16" fill="none" stroke-linecap="round"/>
+   <g transform="translate(-36 -214)" fill="#3f8a4b"><path d="M0 0 C-50 -30 -110 -10 -140 30 C-100 0 -50 -6 0 0z"/><path d="M0 0 C40 -40 110 -30 140 10 C100 -14 50 -12 0 0z"/><path d="M0 0 C-10 -50 -60 -80 -100 -70 C-60 -60 -20 -40 0 0z"/><path d="M0 0 C-30 10 -70 50 -76 96 C-50 50 -24 20 0 0z" fill="#2d6a38"/><path d="M0 0 C30 10 70 46 80 90 C54 50 28 22 0 0z" fill="#2d6a38"/><circle cx="-6" cy="10" r="10" fill="#8a6a1e"/><circle cx="10" cy="10" r="10" fill="#6f5416"/></g></g></g>
+  <g transform="translate(540 306)"><path d="M0 0 C-2 -20 2 -34 0 -48" stroke="#3e5a26" stroke-width="3" fill="none"/><path d="M0 -30 c-12 -4 -16 4 -18 8 M0 -22 c12 -4 16 4 18 8" stroke="#3e5a26" stroke-width="3" fill="none"/><circle cx="0" cy="-54" r="9" fill="#d23a5b"/><circle cx="-3" cy="-56" r="4" fill="#f07b93"/></g>
+  <g transform="translate(575 308)"><path d="M0 0 C0 -16 0 -26 0 -38" stroke="#3e5a26" stroke-width="3"/><circle cx="0" cy="-42" r="8" fill="#e8577a"/><circle cx="-14" cy="-26" r="6" fill="#fff6e8"/><circle cx="14" cy="-30" r="6" fill="#fff6e8"/></g>
+  <g transform="translate(640 306)" fill="#6e8f3f"><circle cx="0" cy="-34" r="26"/><rect x="-4" y="-14" width="8" height="18" fill="#6a4a26"/></g>
+  <g transform="translate(700 310)" fill="#4f7a34"><circle cx="0" cy="-28" r="20"/><rect x="-3" y="-12" width="6" height="14" fill="#6a4a26"/></g>
+  <text x="610" y="334" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="15" fill="#5a4316" data-t="svgDry">dry-land plants</text>
+ </svg>
+ <div class="cap"><h1 data-t="h1">Coconut, dry plants and UAE export</h1><p data-t="lede">Which coconut to plant in sandy soil, what dry-land crops cost to start, and how to ship rice and oil to the UAE.</p></div>
+</div>
+
+<!-- COCONUT -->
+<section id="coconut" class="band"><div class="wrap">
+ <h2 data-t="cH">Coconut for Kanchipuram sandy soil</h2>
+ <p data-t="cIntro"></p>
+ <div class="grid" id="varieties"></div>
+ <p class="note" data-t="cVarNote"></p>
+ <div class="two" style="margin-top:28px">
+  <div><h3 data-t="cPlantH"></h3><ul class="tick" id="plant"></ul></div>
+  <div>
+   <h3 data-t="cFertH"></h3>
+   <div id="fert"></div>
+   <p class="note" data-t="cFertNote"></p>
+   <h3 style="margin-top:18px" data-t="cPestH"></h3>
+   <ul class="tick" id="pests"></ul>
+  </div>
+ </div>
+ <div class="card" id="naattu" style="margin-top:28px">
+  <h2 data-t="nH"></h2>
+  <p data-t="nIntro"></p>
+  <div class="stats" id="nstats"></div>
+  <div class="two">
+   <div><h3 data-t="nGoodH"></h3><ul class="tick" id="ngood"></ul><h3 style="margin-top:16px" data-t="nBadH"></h3><ul class="tick" id="nbad"></ul></div>
+   <div><h3 data-t="nMotherH"></h3><ul class="tick" id="nmother"></ul><h3 style="margin-top:16px" data-t="nSeedH"></h3><ul class="tick" id="nseed"></ul></div>
+  </div>
+  <p class="note" data-t="nSrc"></p>
+ </div>
+ <h3 style="margin:28px 0 10px" data-t="cMonthH"></h3>
+ <div class="months" id="months"></div>
+ <div class="card" style="margin-top:24px">
+  <h3 data-t="cAcreH"></h3>
+  <div class="stats" id="cstats"></div>
+  <p class="note" data-t="cAcreNote"></p>
+ </div>
+</div></section>
+
+<!-- DRYLAND -->
+<section id="dryland" class="band" hidden><div class="wrap">
+ <h2 data-t="dH"></h2>
+ <p data-t="dIntro"></p>
+ <div class="chips" id="chips"></div>
+ <div class="two">
+  <div class="card">
+   <div class="form">
+    <div><label for="crop" data-t="lCrop"></label><select id="crop"></select></div>
+    <div><label for="acres" id="acresL"></label><input id="acres" type="number" min="0.25" step="0.25" value="1" inputmode="decimal"></div>
+    <div><label for="price" id="priceL"></label><input id="price" type="number" min="0" step="1" inputmode="decimal"></div>
+    <div><label for="yield" id="yieldL"></label><input id="yield" type="number" min="0" step="0.1" inputmode="decimal"></div>
+   </div>
+   <p id="cropnote" style="margin:12px 0 0"></p>
+   <div class="stats" id="dstats"></div>
+   <div class="legend"><span style="--c:var(--acc)" data-t="lgOut"></span><span style="--c:var(--leaf)" data-t="lgIn"></span></div>
+   <div class="years" id="years"></div>
+   <p class="note" data-t="dModel"></p>
+  </div>
+  <div>
+   <div class="scroll"><table class="stack" id="ctable"><thead><tr><th data-t="thCrop"></th><th data-t="thCost"></th><th data-t="thFirst"></th><th data-t="thProfit"></th></tr></thead><tbody></tbody></table></div>
+   <div class="card" style="margin-top:16px">
+    <h3 data-t="dBeforeH"></h3>
+    <ul class="tick" id="before"></ul>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- EXPORT -->
+<section id="export" class="band" hidden><div class="wrap">
+ <h2 data-t="eH"></h2>
+ <div class="warn"><h3 data-t="eNowH"></h3><ul class="tick" id="now"></ul></div>
+ <div class="two" style="margin-top:24px">
+  <div>
+   <h3 data-t="eStepsH"></h3>
+   <ol class="steps" id="steps"></ol>
+   <p class="note" id="stepcount"></p>
+  </div>
+  <div class="card">
+   <h3 data-t="eCalcH"></h3>
+   <div class="form">
+    <div><label for="prod" data-t="lProd"></label><select id="prod"></select></div>
+    <div><label for="qty" data-t="lQty"></label><input id="qty" type="number" min="1" step="1" inputmode="decimal"></div>
+    <div><label for="buy" data-t="lBuy"></label><input id="buy" type="number" min="0" step="0.5" inputmode="decimal"></div>
+    <div><label for="pack" data-t="lPack"></label><input id="pack" type="number" min="0" step="0.5" inputmode="decimal"></div>
+    <div><label for="frt" data-t="lFrt"></label><input id="frt" type="number" min="0" step="50" inputmode="decimal"></div>
+    <div><label for="docs" data-t="lDocs"></label><input id="docs" type="number" min="0" step="1000" inputmode="decimal"></div>
+    <div><label for="sell" data-t="lSell"></label><input id="sell" type="number" min="0" step="0.05" inputmode="decimal"></div>
+    <div><label for="usd" data-t="lUsd"></label><input id="usd" type="number" min="1" step="0.1" inputmode="decimal" value="88"></div>
+   </div>
+   <div class="stats" id="xstats"></div>
+   <div class="split" id="split"></div>
+   <div class="legend"><span style="--c:var(--leaf)" data-t="kGoods"></span><span style="--c:#e0a52f" data-t="kPack"></span><span style="--c:var(--sea)" data-t="kFrt"></span><span style="--c:#8a6a9e" data-t="kDocs"></span><span style="--c:#9aa59c" data-t="kMisc"></span></div>
+   <p class="note" data-t="eCalcNote"></p>
+  </div>
+ </div>
+ <h3 style="margin:28px 0 8px" data-t="eCapH"></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th data-t="thItem"></th><th data-t="thAbout"></th><th data-t="thNotes"></th></tr></thead><tbody id="capital"></tbody></table></div>
+ <h3 style="margin:28px 0 8px" data-t="eWhichH"></h3>
+ <div class="grid" id="prodcards"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><span data-t="src">Sources:</span> <a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/121626-indian-rice-spot-demand-rises-as-market-braces-for-possible-export-policy-shift-sources">S&amp;P Global, rice, 16 Dec 2026</a> · <a href="https://www.spglobal.com/energy/en/news-research/latest-news/shipping/102826-west-coast-india-middle-east-container-spot-rates-hit-5-year-high">S&amp;P Global, freight, 28 Oct 2026</a> · <a href="https://www.moet.gov.ae/en/cepa_india">UAE–India CEPA</a> · <a href="https://www.scconline.com/blog/post/2018/04/11/removal-of-prohibition-on-export-of-all-varieties-of-edible-oils-except-mustard-oil/">Edible oil export policy</a> · <a href="https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_varieties.html">TNAU Agritech</a></p>
+ <p data-t="disc"></p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+let store={};try{store=JSON.parse(localStorage.getItem('farmtrade')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('farmtrade',JSON.stringify(store))}catch(e){}};
+let L=store.lang==='ta'?1:0;
+const t=x=>Array.isArray(x)?x[L]:x;
+const inr=n=>{const a=Math.abs(n),s=n<0?'−':'';return s+'₹'+(a>=1e7?(a/1e7).toFixed(2)+(L?' கோடி':' cr'):a>=1e5?(a/1e5).toFixed(1)+(L?' லட்சம்':' lakh'):Math.round(a).toLocaleString('en-IN'))};
+const yr=n=>L?`${n}-ம் ஆண்டு`:`year ${n}`;
+
+/* ---------- fixed text ---------- */
+const T={
+brand:['Farm and trade planner','பண்ணை மற்றும் வணிகத் திட்டம்'],
+place:['Kanchipuram, Tamil Nadu','காஞ்சிபுரம், தமிழ்நாடு'],
+tCoco:['Coconut','தென்னை'],tDry:['Dry plants','வறண்ட நிலப் பயிர்கள்'],tExp:['Export to UAE','அமீரக ஏற்றுமதி'],
+svgShip:['Chennai port to UAE','சென்னை துறைமுகம் → அமீரகம்'],svgDry:['dry-land plants','வறண்ட நிலப் பயிர்கள்'],
+h1:['Coconut, dry plants and UAE export','தென்னை, வறண்ட நிலப் பயிர்கள், அமீரக ஏற்றுமதி'],
+lede:['Which coconut to plant in sandy soil, what dry-land crops cost to start, and how to ship rice and oil to the UAE.','மணல் நிலத்தில் எந்தத் தென்னை நடலாம், வறண்ட நிலப் பயிர்களுக்கு எவ்வளவு முதலீடு தேவை, அரிசி மற்றும் எண்ணெயை அமீரகத்துக்கு எப்படி ஏற்றுமதி செய்வது.'],
+cH:['Coconut for Kanchipuram sandy soil','காஞ்சிபுரம் மணல் நிலத்துக்கான தென்னை'],
+cIntro:[`Kanchipuram sits in Tamil Nadu's north-east zone: sandy and sandy-loam soils, most rain from the north-east monsoon (October to December), hot dry summers and cyclone risk near the coast. Tall varieties handle this best. Dwarfs and hybrids give more but need steady water.`,'காஞ்சிபுரம் தமிழ்நாட்டின் வடகிழக்கு மண்டலத்தில் உள்ளது: மணல் மற்றும் மணல் கலந்த வண்டல் மண், பெரும்பாலான மழை வடகிழக்குப் பருவமழையில் (அக்டோபர் முதல் டிசம்பர்), வெப்பமான வறண்ட கோடை, கடற்கரை அருகே புயல் அபாயம். இதற்கு நெட்டை ரகங்கள் சிறந்தவை. குட்டை மற்றும் வீரிய ஒட்டு ரகங்கள் அதிக மகசூல் தரும், ஆனால் தொடர்ந்து தண்ணீர் தேவை.'],
+cVarNote:['Yields are typical figures per palm per year with good care, from TNAU and CPCRI variety notes. Real yields on sandy land without irrigation are often lower.','மகசூல் நல்ல பராமரிப்பில் ஒரு மரத்துக்கு ஆண்டுக்குக் கிடைக்கும் வழக்கமான அளவு (TNAU, CPCRI குறிப்புகள்). பாசனம் இல்லாத மணல் நிலத்தில் பொதுவாகக் குறைவாக இருக்கும்.'],
+cPlantH:['Planting in sand','மணலில் நடவு செய்யும் முறை'],
+cFertH:['Yearly feeding per palm (TNAU dose, from year 5)','ஒரு மரத்துக்கு ஆண்டு உரம் (TNAU அளவு, 5-ம் ஆண்டு முதல்)'],
+cFertNote:['Give half in June–July and half in December–January, in a 1.8 m circle around the trunk, then water. Year 1 palms get one third and year 2–4 palms two thirds of this dose. Fertiliser bars are scaled to 5 kg; manure is shown full width.','பாதியை ஜூன்–ஜூலையிலும் மீதியை டிசம்பர்–ஜனவரியிலும் மரத்தைச் சுற்றி 1.8 மீ வட்டத்தில் இட்டு நீர் பாய்ச்சவும். முதல் ஆண்டு மரங்களுக்கு மூன்றில் ஒரு பங்கும், 2–4 ஆண்டு மரங்களுக்கு மூன்றில் இரண்டு பங்கும் கொடுக்கவும். உரப் பட்டைகள் 5 கிலோ அளவில் காட்டப்பட்டுள்ளன; தொழுஉரம் முழு நீளத்தில்.'],
+cPestH:['Pests to watch','கவனிக்க வேண்டிய பூச்சிகள்'],
+nH:['Naattu thennai: the native tall coconut','நாட்டுத் தென்னை: நம் மண்ணின் நெட்டைத் தென்னை'],
+nIntro:[`"Naattu thennai" is the local tall coconut grown from seed nuts of village palms. On the Tamil Nadu coast, including Kanchipuram, it is the East Coast Tall type; in western Tamil Nadu it is mostly West Coast Tall. It is slow to start and gives fewer, smaller nuts than hybrids, but it lives longest, needs the least care and stands up best to drought and cyclones. For sandy land with uncertain water, it is the safest choice.`,'"நாட்டுத் தென்னை" என்பது ஊர் மரங்களின் விதைத் தேங்காயிலிருந்து வளர்க்கப்படும் உள்ளூர் நெட்டைத் தென்னை. காஞ்சிபுரம் உட்பட தமிழ்நாட்டுக் கடற்கரையில் இது கிழக்குக் கடற்கரை நெட்டை (ECT) வகை; மேற்குத் தமிழ்நாட்டில் பெரும்பாலும் மேற்குக் கடற்கரை நெட்டை (WCT). காய்க்கத் தாமதமாகும், ஒட்டு ரகங்களைவிடக் காய்கள் குறைவாகவும் சிறியதாகவும் இருக்கும்; ஆனால் நீண்ட காலம் வாழும், பராமரிப்பு மிகக் குறைவு, வறட்சியையும் புயலையும் நன்கு தாங்கும். நீர் உறுதியில்லாத மணல் நிலத்துக்கு இதுவே பாதுகாப்பான தேர்வு.'],
+nGoodH:['Why farmers still plant it','விவசாயிகள் ஏன் இன்னும் இதை நடுகிறார்கள்'],nBadH:['What to accept','ஏற்றுக்கொள்ள வேண்டியவை'],
+nMotherH:['Choosing a mother palm for seed nuts','விதைத் தேங்காய்க்குத் தாய் மரம் தேர்வு'],nSeedH:['Choosing seedlings in the nursery','நாற்றங்காலில் கன்று தேர்வு'],
+nSrc:['East Coast Tall figures from TNAU Agritech (70 nuts, 125 g copra a nut, 64% oil, bearing in 6–8 years). Mother palm and seedling rules follow TNAU and CPCRI seed garden guidance. Lifespan and costs are general estimates.','கிழக்குக் கடற்கரை நெட்டை விவரங்கள் TNAU Agritech-இலிருந்து (70 காய்கள், ஒரு காய்க்கு 125 கி கொப்பரை, 64% எண்ணெய், 6–8 ஆண்டில் காய்ப்பு). தாய் மரம், கன்று தேர்வு விதிகள் TNAU, CPCRI வழிகாட்டுதல்படி. வாழ்நாள், செலவுகள் பொதுவான மதிப்பீடுகள்.'],
+cMonthH:['Month by month','மாதம் வாரியான வேலைகள்'],
+cAcreH:['One acre of coconut, roughly','ஒரு ஏக்கர் தென்னை, தோராயமாக'],
+cAcreNote:['Includes seedlings (₹100–250 each from TNAU or state farms), pits, manure and drip. Drip for small and marginal farmers in Tamil Nadu is subsidised up to 100% under the micro-irrigation scheme; ask the Kanchipuram Assistant Director of Horticulture. Costs are estimates for 2026.','தென்னங்கன்று (TNAU அல்லது அரசுப் பண்ணையில் ஒன்றுக்கு ₹100–250), குழி, உரம், சொட்டுநீர் உட்பட. தமிழ்நாட்டில் சிறு, குறு விவசாயிகளுக்குச் சொட்டுநீர்ப் பாசனத்துக்கு 100% வரை மானியம் உண்டு; காஞ்சிபுரம் தோட்டக்கலை உதவி இயக்குநரை அணுகவும். செலவுகள் 2026 மதிப்பீடுகள்.'],
+dH:['Dry plants to start, and what they cost','தொடங்கக்கூடிய வறண்ட நிலப் பயிர்களும் முதலீடும்'],
+dIntro:[`Trees, spices, flowers and herbs that grow on Kanchipuram's sandy and red soils with little water. Figures are per acre in rupees with drip. Pick a group, then a plant, to see when it pays back.`,'காஞ்சிபுரம் மணல் மற்றும் செம்மண்ணில் குறைந்த நீரில் வளரும் மரங்கள், மசாலாப் பயிர்கள், பூக்கள், மூலிகைகள். சொட்டுநீருடன் ஒரு ஏக்கருக்கான ரூபாய் கணக்கு. ஒரு வகையைத் தேர்ந்தெடுத்து, பிறகு பயிரைத் தேர்ந்தெடுத்தால் எப்போது முதலீடு திரும்பும் என்று பார்க்கலாம்.'],
+lCrop:['Plant','பயிர்'],lgOut:['Money still out','இன்னும் திரும்பாத பணம்'],lgIn:['Money gained','கிடைத்த லாபம்'],
+dModel:['Model: setup cost in year 1, upkeep every year, half yield in the first bearing year, three quarters in the next, full after. Seasonal crops like chilli and marigold are replanted every year. Prices and yields are editable estimates; local market rates vary a lot.','கணக்கு முறை: முதல் ஆண்டு அமைப்புச் செலவு, ஒவ்வொரு ஆண்டும் பராமரிப்புச் செலவு, முதல் காய்ப்பு ஆண்டில் பாதி மகசூல், அடுத்த ஆண்டு முக்கால், பிறகு முழு மகசூல். மிளகாய், சாமந்தி போன்ற பருவப் பயிர்கள் ஒவ்வொரு ஆண்டும் மீண்டும் நடப்படும். விலையும் மகசூலும் மாற்றக்கூடிய மதிப்பீடுகள்; உள்ளூர் சந்தை விலை மிகவும் மாறுபடும்.'],
+thCrop:['Plant','பயிர்'],thCost:['Cost to start + yearly upkeep','செலவு: தொடக்கம் + ஆண்டுப் பராமரிப்பு'],thProfit:['Profit per year at full yield','முழு மகசூலில் ஆண்டு லாபம்'],thFirst:['First crop','முதல் மகசூல்'],
+dBeforeH:['Before you spend','முதலீடு செய்வதற்கு முன்'],
+eH:['Exporting rice and oil from India to the UAE','இந்தியாவிலிருந்து அமீரகத்துக்கு அரிசி, எண்ணெய் ஏற்றுமதி'],
+eNowH:['What is true in December 2026','டிசம்பர் 2026 நிலவரம்'],
+eStepsH:['Steps to start, tick as you go','தொடங்குவதற்கான படிகள், முடித்ததும் குறியிடுங்கள்'],
+eCalcH:['One shipment: cost and profit','ஒரு சரக்கு: செலவும் லாபமும்'],
+lProd:['Product','பொருள்'],lQty:['Quantity, tonnes','அளவு, டன்'],lBuy:['Buy price ₹ per kg','கொள்முதல் விலை ₹ / கிலோ'],lPack:['Packing and local transport ₹ per kg','பேக்கிங், உள்ளூர் போக்குவரத்து ₹ / கிலோ'],
+lFrt:['Sea freight USD per 20 ft container','கப்பல் கட்டணம் USD / 20 அடி கன்டெய்னர்'],lDocs:['Port, CHA and papers ₹ per container','துறைமுகம், CHA, ஆவணங்கள் ₹ / கன்டெய்னர்'],
+lSell:['Sale price to UAE buyer, AED per kg','அமீரக வாங்குபவருக்கு விற்பனை விலை, AED / கிலோ'],lUsd:['₹ per US dollar','ஒரு அமெரிக்க டாலருக்கு ₹'],
+kGoods:['Goods','பொருள்'],kPack:['Packing','பேக்கிங்'],kFrt:['Freight','கப்பல் கட்டணம்'],kDocs:['Port and papers','துறைமுகம், ஆவணம்'],kMisc:['Insurance and bank','காப்பீடு, வங்கி'],
+eCalcNote:['Sold CIF (you pay freight to the UAE port). Insurance and bank charges taken as 1.5% of sale. AED is fixed at 3.6725 to the dollar. Starting numbers are samples from December 2026 market reports; put in the quotes you actually get.','CIF விற்பனை (அமீரகத் துறைமுகம் வரை கப்பல் கட்டணம் நீங்கள் செலுத்துவீர்கள்). காப்பீடு, வங்கிக் கட்டணம் விற்பனையில் 1.5%. ஒரு டாலர் = 3.6725 AED. தொடக்க எண்கள் டிசம்பர் 2026 சந்தை அறிக்கைகளிலிருந்து மாதிரி; உங்களுக்குக் கிடைக்கும் உண்மையான விலைகளை உள்ளிடுங்கள்.'],
+eCapH:['Money needed to start','தொடங்கத் தேவையான பணம்'],thItem:['Item','விவரம்'],thAbout:['About','தோராயமாக'],thNotes:['Notes','குறிப்பு'],
+eWhichH:['Rice or oil: which to begin with','அரிசியா எண்ணெயா: எதில் தொடங்கலாம்'],
+src:['Sources:','ஆதாரங்கள்:'],
+disc:['This is a planning guide, not legal or financial advice. Check rules with DGFT, APEDA and your UAE buyer before you ship.','இது திட்டமிடலுக்கான வழிகாட்டி மட்டுமே, சட்ட அல்லது நிதி ஆலோசனை அல்ல. ஏற்றுமதி செய்வதற்கு முன் DGFT, APEDA மற்றும் உங்கள் அமீரக வாங்குபவரிடம் விதிகளைச் சரிபார்க்கவும்.']
+};
+
+/* ---------- coconut data ---------- */
+const V=[
+ {n:'East Coast Tall (ECT)',ta:'கிழக்குக் கடற்கரை நெட்டை',ty:['Tall','நெட்டை'],y:70,s:'6–8',u:['Copra and oil','கொப்பரை, எண்ணெய்'],f:['This is the naattu thennai of our coast. Best for sandy, rain-fed land; hardy, deep roots, survives cyclones better','இதுவே நம் கடற்கரையின் நாட்டுத் தென்னை. மானாவாரி மணல் நிலத்துக்குச் சிறந்தது; கடினமானது, ஆழமான வேர், புயலைத் தாங்கும்'],best:1},
+ {n:'VPM 3',ta:'வி.பி.எம் 3',ty:['Tall','நெட்டை'],y:90,s:'6',u:['Copra, oil, tender nut','கொப்பரை, எண்ணெய், இளநீர்'],f:['Bred at Veppankulam for Tamil Nadu; good on light soils','தமிழ்நாட்டுக்காக வேப்பங்குளத்தில் உருவாக்கப்பட்டது; லேசான மண்ணுக்கு ஏற்றது'],best:1},
+ {n:'ALR (CN) 1 and 2',ta:'ஆழியார் 1, 2',ty:['Tall','நெட்டை'],y:120,s:'5–6',u:['Copra and oil','கொப்பரை, எண்ணெய்'],f:['High yield with irrigation; needs drip in sand','பாசனத்துடன் அதிக மகசூல்; மணலில் சொட்டுநீர் அவசியம்']},
+ {n:'VHC 2 (ECT × Malayan Yellow Dwarf)',ta:'வி.எச்.சி 2',ty:['Hybrid','வீரிய ஒட்டு'],y:100,s:'4–5',u:['Copra and tender nut','கொப்பரை, இளநீர்'],f:['Early bearing; needs regular water and full feeding','சீக்கிரம் காய்க்கும்; தொடர் நீரும் முழு உரமும் தேவை']},
+ {n:'VHC 3 (ECT × Malayan Orange Dwarf)',ta:'வி.எச்.சி 3',ty:['Hybrid','வீரிய ஒட்டு'],y:150,s:'4–5',u:['Copra','கொப்பரை'],f:['Highest yield on this list; only with assured drip and manure','இந்தப் பட்டியலில் அதிக மகசூல்; உறுதியான சொட்டுநீரும் உரமும் இருந்தால் மட்டும்']},
+ {n:'Chowghat Orange Dwarf',ta:'சௌகாட் ஆரஞ்சு குட்டை',ty:['Dwarf','குட்டை'],y:65,s:'3–4',u:['Tender coconut','இளநீர்'],f:['Sweet water, sells well on roads to Chennai; weak in drought and cyclones','இனிப்பான இளநீர், சென்னை சாலைகளில் நன்றாக விற்கும்; வறட்சியும் புயலும் தாங்காது']},
+ {n:'Malayan Green / Yellow Dwarf',ta:'மலேசியப் பச்சை / மஞ்சள் குட்டை',ty:['Dwarf','குட்டை'],y:60,s:'3–4',u:['Tender coconut','இளநீர்'],f:['Easy to harvest; must be irrigated','அறுவடை எளிது; பாசனம் கட்டாயம்']}
+];
+const PLANT=[
+ ['Space palms 7.5 m × 7.5 m (about 70 per acre). On very poor sand, 8 m gives roots more room.','7.5 மீ × 7.5 மீ இடைவெளி (ஏக்கருக்கு சுமார் 70 மரங்கள்). மிகவும் வளமற்ற மணலில் 8 மீ இடைவெளி வேருக்கு அதிக இடம் தரும்.'],
+ ['Dig pits 1 m × 1 m × 1 m. Fill the bottom 60 cm with red earth, sand and well-rotted farmyard manure.','1 மீ × 1 மீ × 1 மீ குழி எடுக்கவும். அடியில் 60 செ.மீ வரை செம்மண், மணல், நன்கு மக்கிய தொழுஉரம் கலந்து நிரப்பவும்.'],
+ ['Lay two layers of coconut husk (concave side up) or 10 kg coir pith compost at the pit bottom. It holds water in sand.','குழியின் அடியில் தேங்காய் மட்டையை (குழிவான பக்கம் மேலே) இரண்டு அடுக்கு அல்லது 10 கிலோ தென்னை நார்க்கழிவு உரம் இடவும். இது மணலில் ஈரத்தைத் தக்கவைக்கும்.'],
+ ['Plant 9–12 month old seedlings with 6 or more leaves, collar at soil level, in June–July with irrigation or September–October before the north-east monsoon.','6 அல்லது அதற்கு மேல் இலைகள் உள்ள 9–12 மாதக் கன்றுகளை, கழுத்துப் பகுதி மண் மட்டத்தில் இருக்கும்படி, பாசனத்துடன் ஜூன்–ஜூலையில் அல்லது வடகிழக்குப் பருவமழைக்கு முன் செப்டம்பர்–அக்டோபரில் நடவும்.'],
+ ['Water 40 to 65 litres per palm per day in summer through 4 drippers per palm. Young palms need water every 2–3 days in the first two summers.','கோடையில் ஒரு மரத்துக்கு நாளொன்றுக்கு 40 முதல் 65 லிட்டர், 4 சொட்டுவான்கள் மூலம். முதல் இரண்டு கோடைகளில் இளங்கன்றுகளுக்கு 2–3 நாளுக்கு ஒருமுறை நீர் தேவை.'],
+ ['Mulch the basin with dry leaves, husk or coir pith, and grow sunhemp or cowpea between rows to plough in as green manure.','பாத்தியில் காய்ந்த இலை, மட்டை அல்லது நார்க்கழிவால் மூடாக்கு இடவும். வரிசைகளுக்கு இடையே சணப்பு அல்லது தட்டைப்பயிறு விதைத்து பசுந்தாள் உரமாக உழவும்.'],
+ ['Basins of 1.8 m radius; keep them weed-free. Never pile soil against the trunk.','1.8 மீ ஆரப் பாத்தி; களையின்றி வைக்கவும். மரத்தண்டைச் சுற்றி மண் குவிக்க வேண்டாம்.']
+];
+const FERT=[[['Farmyard manure or compost','தொழுஉரம் அல்லது மட்கு உரம்'],50],[['Urea','யூரியா'],1.3],[['Superphosphate','சூப்பர் பாஸ்பேட்'],2],[['Muriate of potash','பொட்டாஷ்'],3.5],[['Neem cake','வேப்பம் புண்ணாக்கு'],5],[['TNAU coconut micronutrient mix','TNAU தென்னை நுண்ணூட்டக் கலவை'],1]];
+const PESTS=[
+ ['<strong>Rhinoceros beetle</strong>: holes in spindle leaves. Hook out beetles, keep manure pits clean, put 3 naphthalene balls in leaf axils.','<strong>காண்டாமிருக வண்டு</strong>: குருத்து இலைகளில் துளை. கம்பியால் வண்டுகளை எடுக்கவும், உரக்குழிகளைச் சுத்தமாக வைக்கவும், இலை இடுக்குகளில் 3 அந்துருண்டை வைக்கவும்.'],
+ ['<strong>Red palm weevil</strong>: brown ooze from trunk holes, wilting crown. Avoid trunk wounds; use pheromone traps.','<strong>சிவப்புக் கூன்வண்டு</strong>: தண்டுத் துளைகளில் பழுப்புத் திரவம், குருத்து வாடுதல். தண்டில் காயம் ஏற்படாமல் பார்க்கவும்; இனக்கவர்ச்சிப் பொறி வைக்கவும்.'],
+ ['<strong>Rugose spiralling whitefly</strong>: white wax under leaves and black sooty mould. Release Encarsia parasitoids from the horticulture office; avoid broad sprays.','<strong>சுருள் வெள்ளை ஈ</strong>: இலைக்கு அடியில் வெள்ளை மெழுகு, கரும்பூசணம். தோட்டக்கலை அலுவலகத்தில் என்கார்சியா ஒட்டுண்ணி பெற்று விடவும்; பரவலான மருந்து தெளிப்பைத் தவிர்க்கவும்.'],
+ ['<strong>Eriophyid mite</strong>: brown, cracked, small nuts. Root-feed TNAU coconut tonic 200 ml per palm every 6 months.','<strong>எரியோபைட் சிலந்தி</strong>: பழுப்பான, வெடித்த, சிறிய காய்கள். 6 மாதத்துக்கு ஒருமுறை மரத்துக்கு 200 மி.லி TNAU தென்னை டானிக் வேர் மூலம் கொடுக்கவும்.'],
+ ['<strong>Button shedding</strong>: usually lack of water or potash in summer. Keep drip going and do not skip potash.','<strong>குரும்பை உதிர்தல்</strong>: பொதுவாகக் கோடையில் நீர் அல்லது பொட்டாஷ் பற்றாக்குறை. சொட்டுநீரைத் தொடரவும், பொட்டாஷைத் தவிர்க்க வேண்டாம்.']
+];
+const NSTATS=[[['Nuts per palm a year','ஒரு மரத்துக்கு ஆண்டுக் காய்கள்'],['about 70','சுமார் 70']],[['First nuts','முதல் காய்ப்பு'],['year 6–8','6–8-ம் ஆண்டு']],[['Copra per nut, oil','ஒரு காய்க் கொப்பரை, எண்ணெய்'],['125 g, 64%','125 கி, 64%']],[['Productive life','பலன் தரும் காலம்'],['60+ years','60+ ஆண்டுகள்']],[['Height when grown','வளர்ந்த உயரம்'],['15–25 m','15–25 மீ']]];
+const NGOOD=[
+ ['Deep, wide roots find water in sand; it survives dry years where hybrids and dwarfs drop nuts or die.','ஆழமான, பரந்த வேர்கள் மணலில் நீரைத் தேடிக்கொள்ளும்; ஒட்டு, குட்டை ரகங்கள் காய் உதிர்க்கும் அல்லது பட்டுப்போகும் வறண்ட ஆண்டுகளிலும் இது தாங்கும்.'],
+ ['Strong, flexible trunk; it is the type most likely to stay standing after a cyclone like Vardah (2016).','உறுதியான, வளையும் தண்டு; வர்தா (2016) போன்ற புயலுக்குப் பிறகும் நிற்கும் வாய்ப்பு அதிகம்.'],
+ ['Gives fair yields on about half the manure and water a hybrid needs, so upkeep is cheap.','ஒட்டு ரகத்துக்குத் தேவையான உரம், நீரில் சுமார் பாதியிலேயே நல்ல மகசூல்; பராமரிப்புச் செலவு குறைவு.'],
+ ['Thick kernel and high oil: good for copra, chekku oil and cooking nuts, which sell all year.','தடிமனான பருப்பு, அதிக எண்ணெய்: கொப்பரை, செக்கு எண்ணெய், சமையல் தேங்காய்க்கு ஏற்றது; ஆண்டு முழுவதும் விற்கும்.'],
+ ['You can raise your own seedlings from your best palms, almost for free.','உங்கள் சிறந்த மரங்களிலிருந்தே கிட்டத்தட்ட இலவசமாகக் கன்றுகளை உருவாக்கலாம்.'],
+ ['Also gives neera (with the right licence), palm sugar, and leaves for thatch and brooms.','நீரா (உரிய உரிமத்துடன்), தென்னை வெல்லம், கூரை, துடைப்பத்துக்கு ஓலை ஆகியவையும் கிடைக்கும்.']
+];
+const NBAD=[
+ ['Waits 6–8 years for the first nuts. Grow moringa, groundnut, vegetables or banana (with water) between rows in the first years.','முதல் காய்க்கு 6–8 ஆண்டுகள் காத்திருக்க வேண்டும். முதல் ஆண்டுகளில் வரிசைகளுக்கு இடையே முருங்கை, நிலக்கடலை, காய்கறி அல்லது வாழை (நீர் இருந்தால்) பயிரிடவும்.'],
+ ['Fewer, smaller nuts than hybrids: about 70 a year against 100–150.','ஒட்டு ரகங்களைவிடக் குறைவான, சிறிய காய்கள்: ஆண்டுக்கு சுமார் 70; ஒட்டு ரகத்தில் 100–150.'],
+ ['Tall palms cost more to climb as they age; climbers charge about ₹40–60 a palm per harvest (2026 estimate).','மரம் உயரமாக வளர வளர ஏறும் செலவு கூடும்; ஒரு அறுவடைக்கு மரத்துக்கு சுமார் ₹40–60 (2026 மதிப்பீடு).'],
+ ['Tall palms cross-pollinate, so not every seedling is as good as its mother. Strict selection matters.','அயல் மகரந்தச் சேர்க்கையால் எல்லாக் கன்றுகளும் தாய் மரம் போல் இருக்காது. கடுமையான தேர்வு முக்கியம்.']
+];
+const NMOTHER=[
+ ['Palm aged 25 to 60 years, growing in ordinary soil (not next to a manure pit or pond, which hides a weak palm).','25 முதல் 60 வயதுள்ள மரம், சாதாரண மண்ணில் வளர்ந்தது (உரக்குழி, குளத்தருகே உள்ள மரம் வேண்டாம்; அது பலவீனத்தை மறைக்கும்).'],
+ ['At least 80 nuts a year, every year; no alternate bearing.','ஒவ்வொரு ஆண்டும் குறைந்தது 80 காய்கள்; ஒன்றுவிட்ட ஆண்டு காய்ப்பு இருக்கக்கூடாது.'],
+ ['30 or more leaves in a round crown, short strong leaf stalks, 12 or more bunches.','வட்டமான கொண்டையில் 30 அல்லது அதற்கு மேல் ஓலைகள், குட்டையான உறுதியான மட்டைகள், 12 அல்லது அதற்கு மேல் குலைகள்.'],
+ ['Medium to large round nuts with at least 150 g copra each; no pests or disease.','ஒரு காய்க்குக் குறைந்தது 150 கி கொப்பரை உள்ள நடுத்தர முதல் பெரிய உருண்டைக் காய்கள்; பூச்சி, நோய் இல்லாதது.'],
+ ['Collect fully ripe 12-month nuts from February to May. Lower the bunch with a rope; do not drop it. Store in shade 1–2 months, then sow.','பிப்ரவரி முதல் மே வரை முழுமையாக முற்றிய 12 மாதக் காய்களை எடுக்கவும். குலையைக் கயிற்றில் இறக்கவும், கீழே போட வேண்டாம். 1–2 மாதம் நிழலில் வைத்து பிறகு விதைக்கவும்.']
+];
+const NSEED=[
+ ['Sow nuts in a shaded nursery bed 30 cm apart. Keep only those that sprout within about 130 days; remove late and dead ones.','நிழலுள்ள நாற்றங்கால் படுக்கையில் 30 செ.மீ இடைவெளியில் விதைக்கவும். சுமார் 130 நாட்களுக்குள் முளைத்தவற்றை மட்டும் வைத்துக்கொள்ளவும்; தாமதமானவை, முளைக்காதவற்றை நீக்கவும்.'],
+ ['At 9–12 months pick seedlings with 6 or more leaves, a collar girth of about 10 cm or more, and leaves that split early.','9–12 மாதத்தில் 6 அல்லது அதற்கு மேல் இலைகள், சுமார் 10 செ.மீ அல்லது அதற்கு மேல் கழுத்துச் சுற்றளவு, சீக்கிரம் பிரியும் இலைகள் உள்ள கன்றுகளைத் தேர்ந்தெடுக்கவும்.'],
+ ['Reject thin, pale, slow or diseased seedlings. Expect to plant only 6 or 7 of every 10 nuts sown.','மெலிந்த, வெளிறிய, மெதுவாக வளரும், நோயுற்ற கன்றுகளை நீக்கவும். விதைக்கும் 10 காய்களில் 6 அல்லது 7 மட்டுமே நடவுக்கு ஏற்றதாக இருக்கும்.'],
+ ['Buying instead? Get ECT or VPM 3 seedlings from TNAU Veppankulam, state coconut nurseries or the Coconut Development Board farm, not roadside sellers.','வாங்குவதானால், சாலையோர விற்பனையாளரிடம் அல்ல, TNAU வேப்பங்குளம், அரசுத் தென்னை நாற்றங்கால் அல்லது தென்னை வளர்ச்சி வாரியப் பண்ணையில் ECT அல்லது VPM 3 கன்றுகள் வாங்கவும்.']
+];
+const MONTHS=[
+ [['January','ஜனவரி'],['Second fertiliser dose; harvest; clean crowns','இரண்டாம் உரம்; அறுவடை; மரக்கொண்டை சுத்தம்']],
+ [['February','பிப்ரவரி'],['Mulch basins before heat; check drippers','வெயிலுக்கு முன் மூடாக்கு; சொட்டுவான் சரிபார்ப்பு']],
+ [['March','மார்ச்'],['Full summer watering; watch for button shedding','முழுக் கோடைப் பாசனம்; குரும்பை உதிர்வைக் கவனிக்கவும்']],
+ [['April','ஏப்ரல்'],['Peak heat: 50–65 L per palm a day; whitefly check','கடும் வெயில்: மரத்துக்கு நாளுக்கு 50–65 லி; வெள்ளை ஈ சோதனை']],
+ [['May','மே'],['Hottest month; shade new seedlings with palm leaves','அதிக வெப்ப மாதம்; புதிய கன்றுகளுக்கு ஓலை நிழல்']],
+ [['June','ஜூன்'],['First fertiliser dose; sow green manure','முதல் உரம்; பசுந்தாள் உரப் பயிர் விதைப்பு']],
+ [['July','ஜூலை'],['Plant seedlings if irrigated; rhinoceros beetle check','பாசனம் இருந்தால் நடவு; காண்டாமிருக வண்டு சோதனை']],
+ [['August','ஆகஸ்ட்'],['Plough in green manure; root-feed tonic','பசுந்தாள் உரம் உழுதல்; வேர் வழி டானிக்']],
+ [['September','செப்டம்பர்'],['Best planting window before monsoon; dig pits','பருவமழைக்கு முன் சிறந்த நடவுக் காலம்; குழி எடுத்தல்']],
+ [['October','அக்டோபர்'],['North-east monsoon starts: stop drip, clear drains','வடகிழக்குப் பருவமழை தொடக்கம்: சொட்டுநீர் நிறுத்தம், வடிகால் சுத்தம்'],1],
+ [['November','நவம்பர்'],['Peak rain; cut dry fronds before cyclones','அதிக மழை; புயலுக்கு முன் காய்ந்த ஓலைகளை வெட்டவும்'],1],
+ [['December','டிசம்பர்'],['Rain ends; weevil traps; second dose late month','மழை முடிவு; கூன்வண்டுப் பொறி; மாத இறுதியில் இரண்டாம் உரம்'],1]
+];
+const CSTATS=[[['Palms per acre (7.5 m square)','ஏக்கருக்கு மரங்கள் (7.5 மீ சதுரம்)'],['about 70','சுமார் 70']],[['Setting up, year 1','அமைப்புச் செலவு, முதல் ஆண்டு'],['₹60k–1 lakh','₹60 ஆயிரம்–1 லட்சம்']],[['Upkeep per year','ஆண்டுப் பராமரிப்பு'],['₹25–40k','₹25–40 ஆயிரம்']],[['First nuts (tall)','முதல் காய்ப்பு (நெட்டை)'],['year 5–6','5–6-ம் ஆண்டு']]];
+
+/* ---------- dry plants data ---------- */
+const G=[['all',['All','அனைத்தும்']],['tree',['Fruit and nut trees','பழ, கொட்டை மரங்கள்']],['spice',['Spices and vegetables','மசாலா, காய்கறி']],['flower',['Flowers and rose plants','பூக்கள், ரோஜாச் செடிகள்']],['herb',['Herbs and leaf crops','மூலிகை, இலைப் பயிர்கள்']]];
+const U={acre:['acre','ஏக்கர்'],unit:['nursery unit (10 cents)','நாற்றங்கால் அலகு (10 சென்ட்)']};
+const C=[
+ {k:'moringa',g:'tree',n:['Moringa (drumstick) PKM 1','முருங்கை PKM 1'],set:55000,up:30000,start:1,yld:8,pr:22,nt:['Pods in 6–8 months; the quickest earning tree crop.','6–8 மாதங்களில் காய்; விரைவில் வருமானம் தரும் மரப் பயிர்.']},
+ {k:'lime',g:'tree',n:['Acid lime PKM 1','எலுமிச்சை PKM 1'],set:70000,up:30000,start:3,yld:5,pr:30,nt:['Needs fresh borewell water; does badly with salty water.','நல்ல ஆழ்துளைக் கிணற்று நீர் தேவை; உப்பு நீரில் சரியாக வளராது.']},
+ {k:'guava',g:'tree',n:['Guava (Lucknow 49, high density)','கொய்யா (லக்னோ 49, அடர் நடவு)'],set:95000,up:40000,start:2,yld:7,pr:22,nt:['Prune after each harvest to keep trees small and fruiting.','ஒவ்வொரு அறுவடைக்குப் பின்னும் கவாத்து செய்தால் மரம் சிறியதாகவும் நன்கு காய்க்கும்.']},
+ {k:'custard',g:'tree',n:['Custard apple Balanagar','சீத்தாப்பழம் பாலாநகர்'],set:55000,up:20000,start:3,yld:3.5,pr:40,nt:['Very drought hardy; goats do not eat it.','வறட்சியை நன்கு தாங்கும்; ஆடுகள் தின்னாது.']},
+ {k:'amla',g:'tree',n:['Amla NA 7','நெல்லி NA 7'],set:50000,up:20000,start:4,yld:5,pr:20,nt:['Grows on poor, slightly salty soil; sells to juice and pickle makers.','வளமற்ற, சற்று உப்பான மண்ணிலும் வளரும்; ஜூஸ், ஊறுகாய் நிறுவனங்களுக்கு விற்கலாம்.']},
+ {k:'mango',g:'tree',n:['Mango (Banganapalli, Imam Pasand)','மா (பங்கனப்பள்ளி, இமாம் பசந்த்)'],set:90000,up:30000,start:4,yld:5,pr:30,nt:['High-density planting at 5 m × 5 m gets fruit sooner.','5 மீ × 5 மீ அடர் நடவில் சீக்கிரம் காய்க்கும்.']},
+ {k:'cashew',g:'tree',n:['Cashew VRI 3','முந்திரி VRI 3'],set:40000,up:15000,start:3,yld:0.5,pr:110,nt:['Made for sandy soil; very low upkeep. Price is for raw nuts.','மணல் நிலத்துக்கு ஏற்றது; பராமரிப்பு மிகக் குறைவு. விலை முந்திரிக் கொட்டைக்கு.']},
+ {k:'tamarind',g:'tree',n:['Tamarind PKM 1 (grafted)','புளி PKM 1 (ஒட்டுக் கன்று)'],set:35000,up:12000,start:5,yld:2,pr:60,nt:['Lives 60+ years; almost no water once grown.','60 ஆண்டுகளுக்கு மேல் வாழும்; வளர்ந்த பின் நீர் அதிகம் தேவையில்லை.']},
+ {k:'coconut',g:'tree',n:['Coconut ECT (for comparison)','தென்னை ECT (ஒப்பீட்டுக்கு)'],set:80000,up:32000,start:6,yld:5,pr:15,yu:['thousand nuts per acre','ஏக்கருக்கு ஆயிரம் காய்கள்'],pu:['₹ per nut','₹ / காய்'],nt:['Yield here is thousands of nuts and price is per nut.','இங்கு மகசூல் ஆயிரம் காய்களில், விலை ஒரு காய்க்கு.']},
+ {k:'pepper',g:'spice',n:['Black pepper (Panniyur 1, on coconut or silver oak)','மிளகு (பன்னியூர் 1, தென்னை அல்லது சில்வர் ஓக் மீது)'],set:80000,up:30000,start:3,yld:0.5,pr:600,nt:['Honest note: pepper wants shade and humid air. In Kanchipuram it works only climbing on coconut or silver oak, with drip and mulch. Do not plant in open sun.','உண்மைக் குறிப்பு: மிளகுக்கு நிழலும் ஈரப்பதமான காற்றும் தேவை. காஞ்சிபுரத்தில் தென்னை அல்லது சில்வர் ஓக் மரத்தில் ஏற்றி, சொட்டுநீர், மூடாக்குடன் மட்டுமே வளரும். திறந்த வெயிலில் நட வேண்டாம்.']},
+ {k:'chilli',g:'spice',n:['Chilli for dry chilli (K 1, PKM 1)','மிளகாய், வத்தல் மிளகாய்க்கு (K 1, PKM 1)'],set:60000,up:60000,start:1,yld:1.5,pr:150,a:1,nt:['Seasonal crop, replanted every year; yield is dry chilli.','பருவப் பயிர், ஒவ்வொரு ஆண்டும் நடவு; மகசூல் வத்தல் மிளகாய்.']},
+ {k:'curry',g:'herb',n:['Curry leaf (Senkambu)','கறிவேப்பிலை (செங்காம்பு)'],set:60000,up:30000,start:1,yld:8,pr:20,nt:['Cut every 3–4 months; steady sale to Chennai markets and exporters.','3–4 மாதத்துக்கு ஒருமுறை அறுவடை; சென்னை சந்தைகளுக்கும் ஏற்றுமதியாளர்களுக்கும் தொடர் விற்பனை.']},
+ {k:'aloe',g:'herb',n:['Aloe vera','கற்றாழை'],set:50000,up:20000,start:1,yld:15,pr:6,nt:['Grows on poor sandy land; sign a buy-back deal with a herbal company first.','வளமற்ற மணல் நிலத்தில் வளரும்; முதலில் மூலிகை நிறுவனத்துடன் திரும்ப வாங்கும் ஒப்பந்தம் செய்யவும்.']},
+ {k:'jasmine',g:'flower',n:['Jasmine (Gundumalli)','மல்லிகை (குண்டுமல்லி)'],set:100000,up:70000,start:1,yld:1.5,pr:250,nt:['Daily picking needs family or hired labour. Prices swing from ₹150 to over ₹1,000 a kg by season and festivals.','தினமும் பூ பறிக்க ஆட்கள் தேவை. பருவம், திருவிழாவைப் பொறுத்து கிலோ ₹150 முதல் ₹1,000-க்கு மேல் வரை மாறும்.']},
+ {k:'rose',g:'flower',n:['Rose for garlands (Edward / Panneer rose)','மாலை ரோஜா (எட்வர்ட் / பன்னீர் ரோஜா)'],set:120000,up:60000,start:1,yld:3,pr:80,nt:['Flowers from month 6; sells to temples, garland makers and Koyambedu market.','6-ம் மாதம் முதல் பூக்கும்; கோயில்கள், மாலைக் கடைகள், கோயம்பேடு சந்தைக்கு விற்கலாம்.']},
+ {k:'rosenursery',g:'flower',u:'unit',n:['Small rose plants nursery (potted saplings)','சிறிய ரோஜாச் செடி நாற்றங்கால் (பை / தொட்டிச் செடிகள்)'],set:250000,up:150000,start:1,yld:20,pr:25,yu:['thousand plants a year','ஆண்டுக்கு ஆயிரம் செடிகள்'],pu:['₹ profit per plant, wholesale','ஒரு செடிக்கு ₹ (மொத்த விற்பனை)'],nt:['One unit is a 10-cent shade-net nursery with mother plants, bags and mist watering. Sell to garden shops, apartments and online sellers in Chennai.','ஒரு அலகு = 10 சென்ட் நிழல்வலை நாற்றங்கால், தாய்ச் செடிகள், பைகள், பனித்தூவல் பாசனம். சென்னை நர்சரிகள், குடியிருப்புகள், இணைய விற்பனையாளர்களுக்கு விற்கலாம்.']},
+ {k:'crossandra',g:'flower',n:['Crossandra (Kanakambaram)','கனகாம்பரம்'],set:70000,up:50000,start:1,yld:0.8,pr:400,nt:['Light flower, high price; picking every other day.','எடை குறைந்த பூ, நல்ல விலை; ஒருநாள் விட்டு ஒருநாள் பறிப்பு.']},
+ {k:'marigold',g:'flower',n:['Marigold','சாமந்தி / செண்டுமல்லி'],set:40000,up:40000,start:1,yld:6,pr:40,a:1,nt:['Seasonal; time it for Diwali, Karthigai and Pongal demand.','பருவப் பயிர்; தீபாவளி, கார்த்திகை, பொங்கல் தேவைக்கு ஏற்ப நடவு செய்யவும்.']}
+];
+const BEFORE=[
+ ['Get a soil and water test at the Kanchipuram soil testing lab. Salty borewell water rules out guava, lime, pepper and roses.','காஞ்சிபுரம் மண் பரிசோதனை நிலையத்தில் மண், நீர் பரிசோதனை செய்யவும். உப்பு நீர் இருந்தால் கொய்யா, எலுமிச்சை, மிளகு, ரோஜா வேண்டாம்.'],
+ ['Buy grafts and plants only from TNAU, state horticulture farms or licensed nurseries.','ஒட்டுக் கன்றுகள், செடிகளை TNAU, அரசுத் தோட்டக்கலைப் பண்ணை அல்லது உரிமம் பெற்ற நர்சரியில் மட்டும் வாங்கவும்.'],
+ ['Apply for drip (up to 100% for small and marginal farmers), shade-net and area-expansion subsidy under MIDH before planting, on the <a href="https://tnhorticulture.tn.gov.in">TN Horticulture portal</a>.','நடவுக்கு முன் சொட்டுநீர் (சிறு, குறு விவசாயிகளுக்கு 100% வரை), நிழல்வலை, பரப்பு விரிவாக்க மானியத்துக்கு (MIDH) <a href="https://tnhorticulture.tn.gov.in">தமிழ்நாடு தோட்டக்கலை இணையதளத்தில்</a> விண்ணப்பிக்கவும்.'],
+ ['Fence first. Goats and cattle ruin young dry-land orchards.','முதலில் வேலி அமைக்கவும். ஆடு, மாடுகள் இளம் தோட்டங்களை அழித்துவிடும்.'],
+ ['Mix a fast earner with a slow one: jasmine, chilli, moringa or curry leaf pay in year 1 while mango, tamarind or coconut grow.','விரைவு வருமானப் பயிரையும் நீண்டகாலப் பயிரையும் சேர்த்து நடவும்: மா, புளி, தென்னை வளரும்போது மல்லிகை, மிளகாய், முருங்கை, கறிவேப்பிலை முதல் ஆண்டிலேயே வருமானம் தரும்.'],
+ ['Flowers need daily labour and a ride to market before 6 AM; plan who will pick and sell.','பூக்களுக்குத் தினசரி ஆட்களும் காலை 6 மணிக்கு முன் சந்தைக்குச் செல்லும் வசதியும் தேவை; யார் பறிப்பது, விற்பது என்று திட்டமிடவும்.']
+];
+
+/* ---------- export data ---------- */
+const NOW=[
+ ['<strong>Rice:</strong> non-basmati and basmati exports are open, with no export duty or minimum export price in force. A draft order (7 December) would require APEDA-approved inspection of non-basmati exports; APEDA said on 14 December it is not yet in effect, and the government is reviewing prices. Check DGFT before signing contracts.','<strong>அரிசி:</strong> பாஸ்மதி, பாஸ்மதி அல்லாத அரிசி ஏற்றுமதி திறந்துள்ளது; ஏற்றுமதி வரியோ குறைந்தபட்ச ஏற்றுமதி விலையோ இல்லை. பாஸ்மதி அல்லாத அரிசிக்கு APEDA அங்கீகரித்த ஆய்வு தேவை என்ற வரைவு உத்தரவு (டிசம்பர் 7) வந்துள்ளது; அது இன்னும் அமலுக்கு வரவில்லை என்று APEDA டிசம்பர் 14 அன்று கூறியது. அரசு விலைகளை மறுபரிசீலனை செய்கிறது. ஒப்பந்தம் போடும் முன் DGFT-ஐச் சரிபார்க்கவும்.'],
+ ['<strong>Rice prices:</strong> Indian 5% broken white rice about $414 a tonne FOB Kandla and parboiled about $412 FOB Kakinada (mid-December).','<strong>அரிசி விலை:</strong> இந்திய 5% உடைசல் வெள்ளை அரிசி டன்னுக்கு சுமார் $414 (FOB காண்ட்லா), புழுங்கல் அரிசி சுமார் $412 (FOB காக்கிநாடா), டிசம்பர் நடுப்பகுதி.'],
+ ['<strong>Edible oil:</strong> bulk export of all edible oils is allowed except mustard oil, which can go only in consumer packs. Coconut, groundnut, sesame and rice bran oil are free to export.','<strong>சமையல் எண்ணெய்:</strong> கடுகு எண்ணெய் தவிர அனைத்து எண்ணெய்களும் மொத்தமாக ஏற்றுமதி செய்யலாம்; கடுகு எண்ணெய் சிறு பாக்கெட்டுகளில் மட்டும். தேங்காய், கடலை, நல்லெண்ணெய், அரிசித் தவிடு எண்ணெய் தடையின்றி ஏற்றுமதி செய்யலாம்.'],
+ [`<strong>Freight is the big risk:</strong> India–Middle East container rates hit a five-year high in late October (about $4,000 per 20 ft from India's west coast). Some lines are calling at Khor Fakkan or Fujairah instead of Jebel Ali. Get firm quotes before quoting buyers.`,'<strong>கப்பல் கட்டணமே பெரிய அபாயம்:</strong> இந்தியா–மத்திய கிழக்கு கன்டெய்னர் கட்டணம் அக்டோபர் இறுதியில் ஐந்தாண்டு உச்சம் (இந்திய மேற்குக் கடற்கரையிலிருந்து 20 அடிக்கு சுமார் $4,000). சில கப்பல்கள் ஜெபல் அலிக்குப் பதில் கோர்ஃபக்கான் அல்லது ஃபுஜைராவுக்குச் செல்கின்றன. வாங்குபவருக்கு விலை சொல்லும் முன் உறுதியான கட்டண விவரம் பெறவும்.'],
+ ['<strong>UAE duty:</strong> under the India–UAE CEPA most food lines enter at 0% duty if you send a CEPA certificate of origin; otherwise 5%. The UAE buyer also pays 5% import VAT.','<strong>அமீரக வரி:</strong> இந்தியா–அமீரக CEPA ஒப்பந்தப்படி CEPA பிறப்பிடச் சான்றிதழ் அனுப்பினால் பெரும்பாலான உணவுப் பொருட்களுக்கு 0% வரி; இல்லையெனில் 5%. அமீரக வாங்குபவர் 5% இறக்குமதி VAT செலுத்துவார்.']
+];
+const S=[
+ [['Set up the business','நிறுவனத்தை அமைத்தல்'],['Proprietorship, partnership, LLP or company; PAN; current account with a bank that gives an AD code for exports.','தனிநபர், கூட்டாண்மை, LLP அல்லது நிறுவனம்; PAN; ஏற்றுமதிக்கு AD குறியீடு தரும் வங்கியில் நடப்புக் கணக்கு.']],
+ [['Get an IEC','IEC பெறுதல்'],['Import Export Code from DGFT online, ₹500 fee, usually same week.','DGFT இணையதளத்தில் இறக்குமதி ஏற்றுமதிக் குறியீடு, கட்டணம் ₹500, பொதுவாக அதே வாரத்தில் கிடைக்கும்.']],
+ [['GST and LUT','GST மற்றும் LUT'],['GST registration, then file a Letter of Undertaking each year so you export without paying IGST.','GST பதிவு; பிறகு IGST செலுத்தாமல் ஏற்றுமதி செய்ய ஒவ்வொரு ஆண்டும் LUT தாக்கல் செய்யவும்.']],
+ [['FSSAI central licence','FSSAI மத்திய உரிமம்'],['Needed by food exporters, including rice and oil traders.','அரிசி, எண்ணெய் உட்பட உணவு ஏற்றுமதியாளர்களுக்குத் தேவை.']],
+ [['RCMC','RCMC'],['APEDA for rice. For oil: Coconut Development Board for coconut oil, IOPEPC for groundnut and sesame oil.','அரிசிக்கு APEDA. தேங்காய் எண்ணெய்க்குத் தென்னை வளர்ச்சி வாரியம், கடலை, நல்லெண்ணெய்க்கு IOPEPC.']],
+ [['Find a UAE buyer','அமீரக வாங்குபவரைக் கண்டறிதல்'],['Importers and wholesalers in Dubai (Al Ras, Al Aweer), Sharjah and Abu Dhabi; Gulfood fair in February; APEDA buyer-seller meets. The buyer needs a UAE trade licence and customs code.','துபாய் (அல் ராஸ், அல் அவீர்), ஷார்ஜா, அபுதாபி இறக்குமதியாளர்கள், மொத்த வியாபாரிகள்; பிப்ரவரியில் Gulfood கண்காட்சி; APEDA வாங்குபவர்–விற்பவர் சந்திப்புகள். வாங்குபவருக்கு அமீரக வர்த்தக உரிமமும் சுங்கக் குறியீடும் தேவை.']],
+ [['Product registration and labels','பொருள் பதிவு, லேபிள்'],['The buyer registers your product on the UAE food system (ZAD; Montaji in Dubai). Labels in Arabic and English with production and expiry dates. Halal certificate for oil.','வாங்குபவர் உங்கள் பொருளை அமீரக உணவு அமைப்பில் (ZAD; துபாயில் Montaji) பதிவு செய்வார். அரபு, ஆங்கில லேபிள், தயாரிப்பு, காலாவதி தேதியுடன். எண்ணெய்க்கு ஹலால் சான்றிதழ்.']],
+ [['Samples and lab tests','மாதிரி, ஆய்வகச் சோதனை'],['Send samples; get a certificate of analysis (moisture, broken %, free fatty acid for oil). Basmati contracts must be registered with APEDA.','மாதிரிகள் அனுப்பவும்; ஆய்வுச் சான்றிதழ் பெறவும் (ஈரப்பதம், உடைசல் %, எண்ணெய்க்கு கொழுப்பு அமிலம்). பாஸ்மதி ஒப்பந்தங்களை APEDA-வில் பதிவு செய்ய வேண்டும்.']],
+ [['Payment terms','பணம் செலுத்தும் முறை'],['Letter of credit or at least 30% advance for a first deal. Consider ECGC cover against non-payment.','முதல் வியாபாரத்துக்கு கடன் கடிதம் (LC) அல்லது குறைந்தது 30% முன்பணம். பணம் வராத அபாயத்துக்கு ECGC காப்பீடு பரிசீலிக்கவும்.']],
+ [['Ship','கப்பலில் அனுப்புதல்'],['Freight forwarder and customs agent (CHA) at Chennai or Kattupalli; phytosanitary certificate for rice; CEPA certificate of origin from DGFT; bill of lading; insurance.','சென்னை அல்லது காட்டுப்பள்ளியில் சரக்கு அனுப்புநர், சுங்க முகவர் (CHA); அரிசிக்குத் தாவர நலச் சான்றிதழ்; DGFT-யிலிருந்து CEPA பிறப்பிடச் சான்றிதழ்; சரக்குச் சீட்டு (B/L); காப்பீடு.']]
+];
+const P=[
+ {k:'nb',n:['Non-basmati rice (Ponni, sona masoori)','பாஸ்மதி அல்லாத அரிசி (பொன்னி, சோனா மசூரி)'],qty:25,buy:33,pack:2,frt:2500,docs:35000,sell:2.0,per:25,
+  pros:['Big, steady demand from South Indian, Bangladeshi and African communities in the UAE; Tamil Nadu mills are close to Chennai port.','அமீரகத்தில் தென்னிந்திய, வங்கதேச, ஆப்பிரிக்க மக்களிடம் பெரிய, நிலையான தேவை; தமிழ்நாட்டு அரிசி ஆலைகள் சென்னை துறைமுகத்துக்கு அருகில்.'],cons:['Thin margins; government policy can change fast.','லாப வரம்பு குறைவு; அரசுக் கொள்கை விரைவாக மாறலாம்.']},
+ {k:'bas',n:['Basmati rice','பாஸ்மதி அரிசி'],qty:25,buy:85,pack:3,frt:2500,docs:35000,sell:4.4,per:25,
+  pros:['Higher value per container, so freight hurts less.','ஒரு கன்டெய்னருக்கு அதிக மதிப்பு, அதனால் கப்பல் கட்டணத்தின் பாதிப்பு குறைவு.'],cons:['Bought from Punjab and Haryana mills, far from Chennai; strong competition from Pakistan.','பஞ்சாப், ஹரியானா ஆலைகளில் வாங்க வேண்டும், சென்னையிலிருந்து தொலைவு; பாகிஸ்தானிடமிருந்து கடும் போட்டி.']},
+ {k:'co',n:['Coconut oil (15 L tins)','தேங்காய் எண்ணெய் (15 லி டின்)'],qty:16,buy:330,pack:12,frt:2500,docs:40000,sell:16,per:16,
+  pros:['Tamil Nadu (Kangeyam, Pollachi) is the heart of Indian coconut oil; Kerala and Tamil communities in the UAE buy it.','தமிழ்நாடு (காங்கேயம், பொள்ளாச்சி) இந்தியத் தேங்காய் எண்ணெயின் மையம்; அமீரகத்தில் கேரள, தமிழ் மக்கள் வாங்குகின்றனர்.'],cons:['Prices swing with copra; needs much more working capital per container.','கொப்பரை விலையுடன் ஏறி இறங்கும்; ஒரு கன்டெய்னருக்கு அதிக நடைமுறை மூலதனம் தேவை.']},
+ {k:'gn',n:['Groundnut oil (cold-pressed, 1 L and 5 L)','கடலை எண்ணெய் (செக்கு, 1 லி, 5 லி)'],qty:16,buy:190,pack:15,frt:2500,docs:40000,sell:10,per:16,
+  pros:['Wood-pressed (chekku) oil sells as a premium item in Gulf supermarkets.','செக்கு எண்ணெய் வளைகுடா சூப்பர் மார்க்கெட்டுகளில் உயர்தரப் பொருளாக விற்கிறது.'],cons:['Needs brand, labels and supermarket listing; slower to sell.','பிராண்ட், லேபிள், சூப்பர் மார்க்கெட் பட்டியல் தேவை; விற்பனை மெதுவாக இருக்கும்.']}
+];
+const CAP=[
+ [['Registrations (IEC, GST, FSSAI, RCMC, CA fees)','பதிவுகள் (IEC, GST, FSSAI, RCMC, ஆடிட்டர் கட்டணம்)'],['₹40,000–75,000','₹40,000–75,000'],['One-time; RCMC and FSSAI renew every few years.','ஒருமுறை; RCMC, FSSAI சில ஆண்டுகளுக்கு ஒருமுறை புதுப்பிக்க வேண்டும்.']],
+ [['Samples, lab tests, courier to UAE','மாதிரி, ஆய்வகச் சோதனை, அமீரகக் கூரியர்'],['₹30,000–60,000','₹30,000–60,000'],['For 3–5 buyers.','3–5 வாங்குபவர்களுக்கு.']],
+ [['Trip to Dubai or Gulfood stall share','துபாய் பயணம் அல்லது Gulfood அரங்கப் பங்கு'],['₹1–3 lakh','₹1–3 லட்சம்'],['Optional but buyers trust people they have met.','கட்டாயமில்லை, ஆனால் நேரில் சந்தித்தவர்களை வாங்குபவர்கள் நம்புவார்கள்.']],
+ [['Working capital, 1 container non-basmati rice','நடைமுறை மூலதனம், 1 கன்டெய்னர் பாஸ்மதி அல்லாத அரிசி'],['₹10–13 lakh','₹10–13 லட்சம்'],['Goods, packing, freight and port; comes back when the buyer pays.','பொருள், பேக்கிங், கப்பல், துறைமுகம்; வாங்குபவர் பணம் செலுத்தியதும் திரும்பும்.']],
+ [['Working capital, 1 container coconut oil','நடைமுறை மூலதனம், 1 கன்டெய்னர் தேங்காய் எண்ணெய்'],['₹55–65 lakh','₹55–65 லட்சம்'],['About five times rice for the same container.','அதே கன்டெய்னருக்கு அரிசியைவிட சுமார் ஐந்து மடங்கு.']],
+ [['Insurance and ECGC cover','காப்பீடு, ECGC'],['about 0.5–1% of shipment','சரக்கு மதிப்பில் சுமார் 0.5–1%'],['Protects against cargo loss and buyer default.','சரக்கு இழப்பு, பணம் வராத அபாயத்திலிருந்து பாதுகாப்பு.']]
+];
+
+/* ---------- render ---------- */
+function staticText(){
+ document.documentElement.lang=L?'ta':'en';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(v)e.textContent=t(v)});
+ $('lang').textContent=L?'English':'தமிழ்';$('lang').lang=L?'en':'ta';
+}
+function coconut(){
+ $('varieties').innerHTML=V.map(v=>`<div class="card"><h3>${L?v.ta:v.n}</h3><div class="ta">${L?v.n:v.ta}</div>
+<div class="row" style="margin:10px 0 4px"><span class="big">${v.y}</span><span>${L?'ஒரு மரத்துக்கு ஆண்டுக்குக் காய்கள்':'nuts per palm a year'}<br><span class="note">${L?`${v.s}-ம் ஆண்டில் முதல் காய்ப்பு`:`first nuts in year ${v.s}`}</span></span></div>
+<div class="meter"><i style="width:${v.y/1.6}%"></i></div>
+<p style="margin-top:10px">${t(v.f)}.</p><span class="tag">${t(v.ty)}</span><span class="tag">${t(v.u)}</span>${v.best?`<span class="tag hot">${L?'மணலுக்கு ஏற்ற தேர்வு':'Good pick for sand'}</span>`:''}</div>`).join('');
+ $('plant').innerHTML=PLANT.map(x=>`<li>${t(x)}</li>`).join('');
+ $('fert').innerHTML=FERT.map(([n,q],i)=>`<div class="yr" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em"><span>${t(n)}</span><div class="bar"><i style="left:0;width:${i?q/5*100:100}%;background:var(--leaf)"></i></div><span class="v">${q} ${L?'கிலோ':'kg'}</span></div>`).join('');
+ $('pests').innerHTML=PESTS.map(x=>`<li>${t(x)}</li>`).join('');
+ $('nstats').innerHTML=NSTATS.map(([a,b])=>`<div><span>${t(a)}</span><b>${t(b)}</b></div>`).join('');
+ [['ngood',NGOOD],['nbad',NBAD],['nmother',NMOTHER],['nseed',NSEED]].forEach(([id,a])=>$(id).innerHTML=a.map(x=>`<li>${t(x)}</li>`).join(''));
+ $('months').innerHTML=MONTHS.map(([m,x,r])=>`<div class="${r?'rain':''}"><b>${t(m)}</b>${t(x)}</div>`).join('');
+ $('cstats').innerHTML=CSTATS.map(([a,b])=>`<div><span>${t(a)}</span><b>${t(b)}</b></div>`).join('');
+}
+let grp=store.grp||'all';
+function crops(){
+ $('chips').innerHTML=G.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${grp===k}">${t(n)}</button>`).join('');
+ const list=C.filter(c=>grp==='all'||c.g===grp),cur=$('crop').value;
+ $('crop').innerHTML=list.map(c=>`<option value="${c.k}">${t(c.n)}</option>`).join('');
+ if(list.some(c=>c.k===cur))$('crop').value=cur;
+ $('ctable').tBodies[0].innerHTML=list.map(c=>`<tr><td><strong>${t(c.n)}</strong>${c.u?`<br><span class="note">${L?'ஒரு நாற்றங்கால் அலகுக்கு':'per nursery unit'}</span>`:''}</td><td>${c.a?`${inr(c.up)} ${L?'ஒவ்வொரு பருவமும்':'every season'}`:`${inr(c.set)} + ${inr(c.up)}${L?' / ஆண்டு':' a year'}`}</td><td>${c.a?(L?'அதே ஆண்டு':'same year'):yr(c.start)}</td><td><strong style="color:var(--leaf)">${inr(c.yld*1000*c.pr-c.up)}</strong></td></tr>`).join('');
+ const b=$('before');b.innerHTML=BEFORE.map(x=>`<li>${t(x)}</li>`).join('');
+}
+function labels(c){
+ $('acresL').textContent=c.u?(L?'நாற்றங்கால் அலகுகள் (10 சென்ட்)':'Nursery units (10 cents each)'):(L?'ஏக்கர்':'Acres');
+ $('priceL').textContent=c.pu?t(c.pu):(L?'விற்பனை விலை ₹ / கிலோ':'Selling price ₹ per kg');
+ $('yieldL').textContent=c.yu?(L?'முழு மகசூல், ':'Full yield, ')+t(c.yu):(L?'முழு மகசூல், ஏக்கருக்கு டன்':'Full yield, tonnes per acre');
+}
+function setCrop(k){const c=C.find(x=>x.k===k)||C[0];$('crop').value=c.k;$('price').value=c.pr;$('yield').value=c.yld;drawD()}
+function drawD(){
+ const c=C.find(x=>x.k===$('crop').value)||C[0],a=+$('acres').value||0,p=+$('price').value||0,y=+$('yield').value||0;
+ labels(c);$('cropnote').textContent=t(c.nt);
+ const full=y*1000*p*a;let cum=0,be=0;const rows=[];
+ for(let n=1;n<=10;n++){const k=c.a?1:n<c.start?0:n===c.start?.5:n===c.start+1?.75:1;const cost=(n===1?c.set:c.up)*a;cum+=full*k-cost;if(!be&&cum>=0)be=n;rows.push([n,cum])}
+ const mx=Math.max(...rows.map(r=>Math.abs(r[1])),1);
+ $('years').innerHTML=rows.map(([n,v])=>{const w=Math.abs(v)/mx*50;return`<div class="yr"><span>${L?`${n}-ம் ஆண்டு`:`Year ${n}`}</span><div class="bar"><i style="${v<0?`right:50%;width:${w}%;background:var(--acc)`:`left:50%;width:${w}%;background:var(--leaf)`}"></i><i style="left:50%;width:2px;background:var(--ink);opacity:.4"></i></div><span class="v ${v<0?'neg':''}">${inr(v)}</span></div>`}).join('');
+ const unit=c.u?t(U.unit):t(U.acre);
+ $('dstats').innerHTML=`<div><span>${L?`அமைப்புச் செலவு (${a} ${unit})`:`Setup for ${a} ${unit}${a==1||c.u?'':'s'}`}</span><b>${inr(c.set*a)}</b></div><div><span>${L?'முழு மகசூலில் ஆண்டு வருமானம்':'Income at full yield, per year'}</span><b>${inr(full-c.up*a)}</b></div><div><span>${L?'முதலீடு திரும்புவது':'Money back by'}</span><b class="${be?'':'neg'}">${be?yr(be):(L?'10 ஆண்டுகளில் இல்லை':'not in 10 years')}</b></div>`;
+ store.d={crop:c.k,acres:$('acres').value,price:$('price').value,yield:$('yield').value};save();
+}
+function exportSec(){
+ $('now').innerHTML=NOW.map(x=>`<li>${t(x)}</li>`).join('');
+ drawSteps();
+ const cur=$('prod').value;
+ $('prod').innerHTML=P.map(p=>`<option value="${p.k}">${t(p.n)}</option>`).join('');
+ if(cur)$('prod').value=cur;
+ $('prodcards').innerHTML=P.map(p=>`<div class="card"><h3>${t(p.n)}</h3><p><strong>${L?'சாதகம்:':'For:'}</strong> ${t(p.pros)}</p><p><strong>${L?'பாதகம்:':'Against:'}</strong> ${t(p.cons)}</p><span class="tag">${L?`20 அடி கன்டெய்னருக்கு சுமார் ${p.per} டன்`:`about ${p.per} t per 20 ft container`}</span></div>`).join('');
+ $('capital').innerHTML=CAP.map(r=>`<tr>${r.map((c,i)=>i?`<td>${t(c)}</td>`:`<td><strong>${t(c)}</strong></td>`).join('')}</tr>`).join('');
+}
+store.s=store.s||[];
+function drawSteps(){$('steps').innerHTML=S.map(([a,d],i)=>`<li class="${store.s[i]?'done':''}"><input type="checkbox" id="st${i}" ${store.s[i]?'checked':''} aria-label="${t(a)}"><div><strong>${t(a)}</strong><br>${t(d)}</div></li>`).join('');
+ const n=store.s.filter(Boolean).length;
+ $('stepcount').textContent=L?`${S.length} படிகளில் ${n} முடிந்தது. குறிகள் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்.`:`${n} of ${S.length} steps done. Ticks stay on this device.`}
+const xf=['qty','buy','pack','frt','docs','sell','usd'];
+function setProd(k){const p=P.find(x=>x.k===k)||P[0];$('prod').value=p.k;xf.slice(0,6).forEach(f=>$(f).value=p[f]);drawX()}
+function drawX(){
+ const p=P.find(x=>x.k===$('prod').value)||P[0],v={};xf.forEach(f=>v[f]=+$(f).value||0);
+ const kg=v.qty*1000,ctr=Math.max(1,Math.ceil(v.qty/p.per)),aed=v.usd/3.6725;
+ const goods=kg*v.buy,pack=kg*v.pack,frt=ctr*v.frt*v.usd,docs=ctr*v.docs,sale=kg*v.sell*aed,misc=sale*.015;
+ const cost=goods+pack+frt+docs+misc,profit=sale-cost;
+ $('xstats').innerHTML=`<div><span>${L?'கன்டெய்னர்கள்':'Containers'}</span><b>${ctr}</b></div><div><span>${L?'தேவையான பணம்':'Money needed'}</span><b>${inr(cost)}</b></div><div><span>${L?'விற்பனை மதிப்பு':'Sale value'}</span><b>${inr(sale)}</b></div><div><span>${L?'லாபம்':'Profit'}</span><b class="${profit<0?'neg':''}">${inr(profit)}</b><span>${sale?(profit/sale*100).toFixed(1):0}% ${L?'விற்பனையில்':'of sale'}</span></div>`;
+ $('split').innerHTML=[[goods,'var(--leaf)'],[pack,'#e0a52f'],[frt,'var(--sea)'],[docs,'#8a6a9e'],[misc,'#9aa59c']].map(([n,c])=>`<i style="width:${cost?n/cost*100:0}%;background:${c}" title="${inr(n)}"></i>`).join('');
+ store.x={prod:p.k};xf.forEach(f=>store.x[f]=$(f).value);save();
+}
+function renderAll(){staticText();coconut();crops();drawD();exportSec();drawX()}
+
+/* ---------- events ---------- */
+$('lang').addEventListener('click',()=>{L=L?0:1;store.lang=L?'ta':'en';save();renderAll()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;store.grp=grp;crops();setCrop($('crop').value);$('chips').querySelector(`[data-g="${grp}"]`).focus()});
+$('crop').addEventListener('change',e=>setCrop(e.target.value));
+['acres','price','yield'].forEach(i=>$(i).addEventListener('input',drawD));
+$('steps').addEventListener('change',e=>{const i=+e.target.id.slice(2);store.s[i]=e.target.checked;save();drawSteps();$('st'+i).focus()});
+$('prod').addEventListener('change',e=>setProd(e.target.value));
+xf.forEach(f=>$(f).addEventListener('input',drawX));
+
+/* ---------- boot ---------- */
+staticText();coconut();crops();exportSec();
+if(store.d&&C.some(c=>c.k===store.d.crop)){if(![...$('crop').options].some(o=>o.value===store.d.crop)){grp='all';crops()}$('crop').value=store.d.crop;$('acres').value=store.d.acres;$('price').value=store.d.price;$('yield').value=store.d.yield;drawD()}else setCrop($('crop').value);
+if(store.x){$('prod').value=store.x.prod;xf.forEach(f=>{if(store.x[f]!=null)$(f).value=store.x[f]});drawX()}else setProd('nb');
+
+const tabs=['coconut','dryland','export'];
+function route(){const k=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'coconut';
+ tabs.forEach(x=>{$(x).hidden=x!==k;const a=$('n-'+x);if(x===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{route();scrollTo({top:0})});route();
+}
+</script>
+</body>
+</html>
