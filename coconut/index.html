@@ -71,6 +71,7 @@ ol.steps li.done strong{text-decoration:line-through;color:var(--mute)}
 .split{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
 .split i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.have{border:0;padding:0;margin:14px 0 0}.have legend{font-weight:800;padding:0;margin-bottom:2px}.have label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:16px;min-height:44px;margin:0;cursor:pointer}.have input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--leaf)}
 .note{font-size:14px;color:var(--mute)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800}
@@ -166,6 +167,7 @@ footer a{color:inherit}
 <section id="dryland" class="band" hidden><div class="wrap">
  <h2 data-t="dH"></h2>
  <p data-t="dIntro"></p>
+ <div class="card" style="margin-bottom:20px"><h3 data-t="ownH"></h3><p data-t="ownP"></p><ul class="tick" id="own"></ul><p class="note" style="margin-top:10px"><a href="https://agritech.tnau.ac.in/expert_system/coconut/coconut/coconut_cost_of_cultivation.html" data-t="ownSrc"></a></p></div>
  <div class="chips" id="chips"></div>
  <div class="two">
   <div class="card">
@@ -175,8 +177,13 @@ footer a{color:inherit}
     <div><label for="price" id="priceL"></label><input id="price" type="number" min="0" step="1" inputmode="decimal"></div>
     <div><label for="yield" id="yieldL"></label><input id="yield" type="number" min="0" step="0.1" inputmode="decimal"></div>
    </div>
+   <fieldset class="have"><legend data-t="haveH"></legend>
+    <label><input type="checkbox" id="hDrip"><span data-t="hDrip"></span></label>
+    <label><input type="checkbox" id="hFam"><span data-t="hFam"></span></label>
+   </fieldset>
    <p id="cropnote" style="margin:12px 0 0"></p>
    <div class="stats" id="dstats"></div>
+   <p style="margin-bottom:0"><strong data-t="partsH"></strong></p><div class="split" id="parts"></div><div class="legend" id="partsL" style="margin-bottom:18px"></div>
    <div class="legend"><span style="--c:var(--acc)" data-t="lgOut"></span><span style="--c:var(--leaf)" data-t="lgIn"></span></div>
    <div class="years" id="years"></div>
    <p class="note" data-t="dModel"></p>
@@ -226,7 +233,7 @@ footer a{color:inherit}
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p><span data-t="src">Sources:</span> <a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/121626-indian-rice-spot-demand-rises-as-market-braces-for-possible-export-policy-shift-sources">S&amp;P Global, rice, 16 Dec 2026</a> · <a href="https://www.spglobal.com/energy/en/news-research/latest-news/shipping/102826-west-coast-india-middle-east-container-spot-rates-hit-5-year-high">S&amp;P Global, freight, 28 Oct 2026</a> · <a href="https://www.moet.gov.ae/en/cepa_india">UAE–India CEPA</a> · <a href="https://www.scconline.com/blog/post/2018/04/11/removal-of-prohibition-on-export-of-all-varieties-of-edible-oils-except-mustard-oil/">Edible oil export policy</a> · <a href="https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_varieties.html">TNAU Agritech</a></p>
+ <p><span data-t="src">Sources:</span> <a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/121626-indian-rice-spot-demand-rises-as-market-braces-for-possible-export-policy-shift-sources">S&amp;P Global, rice, 16 Dec 2026</a> · <a href="https://www.spglobal.com/energy/en/news-research/latest-news/shipping/102826-west-coast-india-middle-east-container-spot-rates-hit-5-year-high">S&amp;P Global, freight, 28 Oct 2026</a> · <a href="https://www.moet.gov.ae/en/cepa_india">UAE–India CEPA</a> · <a href="https://www.scconline.com/blog/post/2018/04/11/removal-of-prohibition-on-export-of-all-varieties-of-edible-oils-except-mustard-oil/">Edible oil export policy</a> · <a href="https://agritech.tnau.ac.in/horticulture/horti_pcrops_coconut_varieties.html">TNAU Agritech</a> · <a href="https://krishijagran.com/news/world-coconut-day-2025-cdb-launches-revised-schemes-higher-subsidies-to-boost-sustainability-exports">Coconut planting subsidy, 2025</a></p>
  <p data-t="disc"></p>
 </div></footer>
 <script>
@@ -261,11 +268,18 @@ nMotherH:['Choosing a mother palm for seed nuts','விதைத் தேங�
 nSrc:['East Coast Tall figures from TNAU Agritech (70 nuts, 125 g copra a nut, 64% oil, bearing in 6–8 years). Mother palm and seedling rules follow TNAU and CPCRI seed garden guidance. Lifespan and costs are general estimates.','கிழக்குக் கடற்கரை நெட்டை விவரங்கள் TNAU Agritech-இலிருந்து (70 காய்கள், ஒரு காய்க்கு 125 கி கொப்பரை, 64% எண்ணெய், 6–8 ஆண்டில் காய்ப்பு). தாய் மரம், கன்று தேர்வு விதிகள் TNAU, CPCRI வழிகாட்டுதல்படி. வாழ்நாள், செலவுகள் பொதுவான மதிப்பீடுகள்.'],
 cMonthH:['Month by month','மாதம் வாரியான வேலைகள்'],
 cAcreH:['One acre of coconut, roughly','ஒரு ஏக்கர் தென்னை, தோராயமாக'],
-cAcreNote:['Includes seedlings (₹100–250 each from TNAU or state farms), pits, manure and drip. Drip for small and marginal farmers in Tamil Nadu is subsidised up to 100% under the micro-irrigation scheme; ask the Kanchipuram Assistant Director of Horticulture. Costs are estimates for 2026.','தென்னங்கன்று (TNAU அல்லது அரசுப் பண்ணையில் ஒன்றுக்கு ₹100–250), குழி, உரம், சொட்டுநீர் உட்பட. தமிழ்நாட்டில் சிறு, குறு விவசாயிகளுக்குச் சொட்டுநீர்ப் பாசனத்துக்கு 100% வரை மானியம் உண்டு; காஞ்சிபுரம் தோட்டக்கலை உதவி இயக்குநரை அணுகவும். செலவுகள் 2026 மதிப்பீடுகள்.'],
+cAcreNote:['Land is not included. Covers seedlings (₹100–250 each from TNAU or state farms), pits, manure and drip. The lower figure assumes your family does the work. The Coconut Development Board also supports new planting with ₹56,000 a hectare (about ₹22,600 an acre) in two yearly instalments; confirm that you qualify before planting. Drip for small and marginal farmers in Tamil Nadu is subsidised up to 100% under the micro-irrigation scheme; ask the Kanchipuram Assistant Director of Horticulture. Costs are estimates for 2026.','நிலத்தின் விலை சேர்க்கப்படவில்லை. தென்னங்கன்று (TNAU அல்லது அரசுப் பண்ணையில் ஒன்றுக்கு ₹100–250), குழி, உரம், சொட்டுநீர் உட்பட. குறைந்த தொகை குடும்பத்தினரே வேலை செய்தால் மட்டும். புதிய தென்னை நடவுக்குத் தென்னை வளர்ச்சி வாரியம் ஹெக்டேருக்கு ₹56,000 (ஏக்கருக்கு சுமார் ₹22,600) இரண்டு ஆண்டுத் தவணைகளில் வழங்குகிறது; நடவுக்கு முன் தகுதியை உறுதி செய்யவும். தமிழ்நாட்டில் சிறு, குறு விவசாயிகளுக்குச் சொட்டுநீர்ப் பாசனத்துக்கு 100% வரை மானியம் உண்டு; காஞ்சிபுரம் தோட்டக்கலை உதவி இயக்குநரை அணுகவும். செலவுகள் 2026 மதிப்பீடுகள்.'],
 dH:['Dry plants to start, and what they cost','தொடங்கக்கூடிய வறண்ட நிலப் பயிர்களும் முதலீடும்'],
-dIntro:[`Trees, spices, flowers and herbs that grow on Kanchipuram's sandy and red soils with little water. Figures are per acre in rupees with drip. Pick a group, then a plant, to see when it pays back.`,'காஞ்சிபுரம் மணல் மற்றும் செம்மண்ணில் குறைந்த நீரில் வளரும் மரங்கள், மசாலாப் பயிர்கள், பூக்கள், மூலிகைகள். சொட்டுநீருடன் ஒரு ஏக்கருக்கான ரூபாய் கணக்கு. ஒரு வகையைத் தேர்ந்தெடுத்து, பிறகு பயிரைத் தேர்ந்தெடுத்தால் எப்போது முதலீடு திரும்பும் என்று பார்க்கலாம்.'],
+dIntro:[`Trees, spices, flowers and herbs that grow on Kanchipuram's sandy and red soils with little water. Figures are per acre in rupees with drip, on land you already have. Pick a group, then a plant, to see when it pays back.`,'காஞ்சிபுரம் மணல் மற்றும் செம்மண்ணில் குறைந்த நீரில் வளரும் மரங்கள், மசாலாப் பயிர்கள், பூக்கள், மூலிகைகள். உங்களிடம் உள்ள நிலத்தில், சொட்டுநீருடன் ஒரு ஏக்கருக்கான ரூபாய் கணக்கு. ஒரு வகையைத் தேர்ந்தெடுத்து, பிறகு பயிரைத் தேர்ந்தெடுத்தால் எப்போது முதலீடு திரும்பும் என்று பார்க்கலாம்.'],
+ownH:['Already own the land? You may need much less than ₹50,000','சொந்த நிலம் உள்ளதா? ₹50,000-ஐ விட மிகக் குறைவாகவே தேவைப்படலாம்'],
+ownP:['Land is not counted in any figure on this page. The setup cost is mostly drip, plants, pits and hired labour. If you already have some of these, tick them in the calculator.','இந்தப் பக்கத்தில் உள்ள எந்தக் கணக்கிலும் நிலத்தின் விலை சேர்க்கப்படவில்லை. அமைப்புச் செலவு பெரும்பாலும் சொட்டுநீர், கன்றுகள், குழி, கூலி ஆகியவைதான். இவற்றில் ஏற்கனவே இருப்பதைக் கணக்கீட்டில் குறியிடுங்கள்.'],
+ownSrc:['TNAU coconut cost sheet, older prices','TNAU தென்னை செலவுக் கணக்கு, பழைய விலைகள்'],
+haveH:['What do you already have?','உங்களிடம் ஏற்கனவே என்ன உள்ளது?'],
+hDrip:['Drip is already there, or fully subsidised','சொட்டுநீர் ஏற்கனவே உள்ளது, அல்லது முழு மானியம் கிடைக்கும்'],
+hFam:['Our family does the work, no hired labour','குடும்பத்தினரே வேலை செய்வோம், கூலி ஆட்கள் இல்லை'],
+partsH:['Where the setup money goes','அமைப்புச் செலவு எதற்குச் செல்கிறது'],
 lCrop:['Plant','பயிர்'],lgOut:['Money still out','இன்னும் திரும்பாத பணம்'],lgIn:['Money gained','கிடைத்த லாபம்'],
-dModel:['Model: setup cost in year 1, upkeep every year, half yield in the first bearing year, three quarters in the next, full after. Seasonal crops like chilli and marigold are replanted every year. Prices and yields are editable estimates; local market rates vary a lot.','கணக்கு முறை: முதல் ஆண்டு அமைப்புச் செலவு, ஒவ்வொரு ஆண்டும் பராமரிப்புச் செலவு, முதல் காய்ப்பு ஆண்டில் பாதி மகசூல், அடுத்த ஆண்டு முக்கால், பிறகு முழு மகசூல். மிளகாய், சாமந்தி போன்ற பருவப் பயிர்கள் ஒவ்வொரு ஆண்டும் மீண்டும் நடப்படும். விலையும் மகசூலும் மாற்றக்கூடிய மதிப்பீடுகள்; உள்ளூர் சந்தை விலை மிகவும் மாறுபடும்.'],
+dModel:['Model: setup cost in year 1, upkeep every year, half yield in the first bearing year, three quarters in the next, full after. Seasonal crops like chilli and marigold are replanted every year. Hired labour is taken as half of yearly upkeep. Borewell, pump and fencing are not included. Costs, prices and yields are estimates; local market rates vary a lot.','கணக்கு முறை: முதல் ஆண்டு அமைப்புச் செலவு, ஒவ்வொரு ஆண்டும் பராமரிப்புச் செலவு, முதல் காய்ப்பு ஆண்டில் பாதி மகசூல், அடுத்த ஆண்டு முக்கால், பிறகு முழு மகசூல். மிளகாய், சாமந்தி போன்ற பருவப் பயிர்கள் ஒவ்வொரு ஆண்டும் மீண்டும் நடப்படும். ஆண்டுப் பராமரிப்பில் பாதி கூலி என்று கொள்ளப்பட்டுள்ளது. ஆழ்துளைக் கிணறு, மோட்டார், வேலி சேர்க்கப்படவில்லை. செலவு, விலை, மகசூல் அனைத்தும் மதிப்பீடுகள்; உள்ளூர் சந்தை விலை மிகவும் மாறுபடும்.'],
 thCrop:['Plant','பயிர்'],thCost:['Cost to start + yearly upkeep','செலவு: தொடக்கம் + ஆண்டுப் பராமரிப்பு'],thProfit:['Profit per year at full yield','முழு மகசூலில் ஆண்டு லாபம்'],thFirst:['First crop','முதல் மகசூல்'],
 dBeforeH:['Before you spend','முதலீடு செய்வதற்கு முன்'],
 eH:['Exporting rice and oil from India to the UAE','இந்தியாவிலிருந்து அமீரகத்துக்கு அரிசி, எண்ணெய் ஏற்றுமதி'],
@@ -352,30 +366,35 @@ const MONTHS=[
  [['November','நவம்பர்'],['Peak rain; cut dry fronds before cyclones','அதிக மழை; புயலுக்கு முன் காய்ந்த ஓலைகளை வெட்டவும்'],1],
  [['December','டிசம்பர்'],['Rain ends; weevil traps; second dose late month','மழை முடிவு; கூன்வண்டுப் பொறி; மாத இறுதியில் இரண்டாம் உரம்'],1]
 ];
-const CSTATS=[[['Palms per acre (7.5 m square)','ஏக்கருக்கு மரங்கள் (7.5 மீ சதுரம்)'],['about 70','சுமார் 70']],[['Setting up, year 1','அமைப்புச் செலவு, முதல் ஆண்டு'],['₹60k–1 lakh','₹60 ஆயிரம்–1 லட்சம்']],[['Upkeep per year','ஆண்டுப் பராமரிப்பு'],['₹25–40k','₹25–40 ஆயிரம்']],[['First nuts (tall)','முதல் காய்ப்பு (நெட்டை)'],['year 5–6','5–6-ம் ஆண்டு']]];
+const CSTATS=[[['Palms per acre (7.5 m square)','ஏக்கருக்கு மரங்கள் (7.5 மீ சதுரம்)'],['about 70','சுமார் 70']],[['Setting up, year 1','அமைப்புச் செலவு, முதல் ஆண்டு'],['about ₹55k, or ₹20–35k if drip is free','சுமார் ₹55 ஆயிரம்; சொட்டுநீர் இலவசம் என்றால் ₹20–35 ஆயிரம்']],[['Upkeep per year','ஆண்டுப் பராமரிப்பு'],['₹25–40k','₹25–40 ஆயிரம்']],[['First nuts (tall)','முதல் காய்ப்பு (நெட்டை)'],['year 5–6','5–6-ம் ஆண்டு']]];
 
 /* ---------- dry plants data ---------- */
 const G=[['all',['All','அனைத்தும்']],['tree',['Fruit and nut trees','பழ, கொட்டை மரங்கள்']],['spice',['Spices and vegetables','மசாலா, காய்கறி']],['flower',['Flowers and rose plants','பூக்கள், ரோஜாச் செடிகள்']],['herb',['Herbs and leaf crops','மூலிகை, இலைப் பயிர்கள்']]];
 const U={acre:['acre','ஏக்கர்'],unit:['nursery unit (10 cents)','நாற்றங்கால் அலகு (10 சென்ட்)']};
 const C=[
- {k:'moringa',g:'tree',n:['Moringa (drumstick) PKM 1','முருங்கை PKM 1'],set:55000,up:30000,start:1,yld:8,pr:22,nt:['Pods in 6–8 months; the quickest earning tree crop.','6–8 மாதங்களில் காய்; விரைவில் வருமானம் தரும் மரப் பயிர்.']},
- {k:'lime',g:'tree',n:['Acid lime PKM 1','எலுமிச்சை PKM 1'],set:70000,up:30000,start:3,yld:5,pr:30,nt:['Needs fresh borewell water; does badly with salty water.','நல்ல ஆழ்துளைக் கிணற்று நீர் தேவை; உப்பு நீரில் சரியாக வளராது.']},
- {k:'guava',g:'tree',n:['Guava (Lucknow 49, high density)','கொய்யா (லக்னோ 49, அடர் நடவு)'],set:95000,up:40000,start:2,yld:7,pr:22,nt:['Prune after each harvest to keep trees small and fruiting.','ஒவ்வொரு அறுவடைக்குப் பின்னும் கவாத்து செய்தால் மரம் சிறியதாகவும் நன்கு காய்க்கும்.']},
- {k:'custard',g:'tree',n:['Custard apple Balanagar','சீத்தாப்பழம் பாலாநகர்'],set:55000,up:20000,start:3,yld:3.5,pr:40,nt:['Very drought hardy; goats do not eat it.','வறட்சியை நன்கு தாங்கும்; ஆடுகள் தின்னாது.']},
- {k:'amla',g:'tree',n:['Amla NA 7','நெல்லி NA 7'],set:50000,up:20000,start:4,yld:5,pr:20,nt:['Grows on poor, slightly salty soil; sells to juice and pickle makers.','வளமற்ற, சற்று உப்பான மண்ணிலும் வளரும்; ஜூஸ், ஊறுகாய் நிறுவனங்களுக்கு விற்கலாம்.']},
- {k:'mango',g:'tree',n:['Mango (Banganapalli, Imam Pasand)','மா (பங்கனப்பள்ளி, இமாம் பசந்த்)'],set:90000,up:30000,start:4,yld:5,pr:30,nt:['High-density planting at 5 m × 5 m gets fruit sooner.','5 மீ × 5 மீ அடர் நடவில் சீக்கிரம் காய்க்கும்.']},
- {k:'cashew',g:'tree',n:['Cashew VRI 3','முந்திரி VRI 3'],set:40000,up:15000,start:3,yld:0.5,pr:110,nt:['Made for sandy soil; very low upkeep. Price is for raw nuts.','மணல் நிலத்துக்கு ஏற்றது; பராமரிப்பு மிகக் குறைவு. விலை முந்திரிக் கொட்டைக்கு.']},
- {k:'tamarind',g:'tree',n:['Tamarind PKM 1 (grafted)','புளி PKM 1 (ஒட்டுக் கன்று)'],set:35000,up:12000,start:5,yld:2,pr:60,nt:['Lives 60+ years; almost no water once grown.','60 ஆண்டுகளுக்கு மேல் வாழும்; வளர்ந்த பின் நீர் அதிகம் தேவையில்லை.']},
- {k:'coconut',g:'tree',n:['Coconut ECT (for comparison)','தென்னை ECT (ஒப்பீட்டுக்கு)'],set:80000,up:32000,start:6,yld:5,pr:15,yu:['thousand nuts per acre','ஏக்கருக்கு ஆயிரம் காய்கள்'],pu:['₹ per nut','₹ / காய்'],nt:['Yield here is thousands of nuts and price is per nut.','இங்கு மகசூல் ஆயிரம் காய்களில், விலை ஒரு காய்க்கு.']},
- {k:'pepper',g:'spice',n:['Black pepper (Panniyur 1, on coconut or silver oak)','மிளகு (பன்னியூர் 1, தென்னை அல்லது சில்வர் ஓக் மீது)'],set:80000,up:30000,start:3,yld:0.5,pr:600,nt:['Honest note: pepper wants shade and humid air. In Kanchipuram it works only climbing on coconut or silver oak, with drip and mulch. Do not plant in open sun.','உண்மைக் குறிப்பு: மிளகுக்கு நிழலும் ஈரப்பதமான காற்றும் தேவை. காஞ்சிபுரத்தில் தென்னை அல்லது சில்வர் ஓக் மரத்தில் ஏற்றி, சொட்டுநீர், மூடாக்குடன் மட்டுமே வளரும். திறந்த வெயிலில் நட வேண்டாம்.']},
- {k:'chilli',g:'spice',n:['Chilli for dry chilli (K 1, PKM 1)','மிளகாய், வத்தல் மிளகாய்க்கு (K 1, PKM 1)'],set:60000,up:60000,start:1,yld:1.5,pr:150,a:1,nt:['Seasonal crop, replanted every year; yield is dry chilli.','பருவப் பயிர், ஒவ்வொரு ஆண்டும் நடவு; மகசூல் வத்தல் மிளகாய்.']},
- {k:'curry',g:'herb',n:['Curry leaf (Senkambu)','கறிவேப்பிலை (செங்காம்பு)'],set:60000,up:30000,start:1,yld:8,pr:20,nt:['Cut every 3–4 months; steady sale to Chennai markets and exporters.','3–4 மாதத்துக்கு ஒருமுறை அறுவடை; சென்னை சந்தைகளுக்கும் ஏற்றுமதியாளர்களுக்கும் தொடர் விற்பனை.']},
- {k:'aloe',g:'herb',n:['Aloe vera','கற்றாழை'],set:50000,up:20000,start:1,yld:15,pr:6,nt:['Grows on poor sandy land; sign a buy-back deal with a herbal company first.','வளமற்ற மணல் நிலத்தில் வளரும்; முதலில் மூலிகை நிறுவனத்துடன் திரும்ப வாங்கும் ஒப்பந்தம் செய்யவும்.']},
- {k:'jasmine',g:'flower',n:['Jasmine (Gundumalli)','மல்லிகை (குண்டுமல்லி)'],set:100000,up:70000,start:1,yld:1.5,pr:250,nt:['Daily picking needs family or hired labour. Prices swing from ₹150 to over ₹1,000 a kg by season and festivals.','தினமும் பூ பறிக்க ஆட்கள் தேவை. பருவம், திருவிழாவைப் பொறுத்து கிலோ ₹150 முதல் ₹1,000-க்கு மேல் வரை மாறும்.']},
- {k:'rose',g:'flower',n:['Rose for garlands (Edward / Panneer rose)','மாலை ரோஜா (எட்வர்ட் / பன்னீர் ரோஜா)'],set:120000,up:60000,start:1,yld:3,pr:80,nt:['Flowers from month 6; sells to temples, garland makers and Koyambedu market.','6-ம் மாதம் முதல் பூக்கும்; கோயில்கள், மாலைக் கடைகள், கோயம்பேடு சந்தைக்கு விற்கலாம்.']},
- {k:'rosenursery',g:'flower',u:'unit',n:['Small rose plants nursery (potted saplings)','சிறிய ரோஜாச் செடி நாற்றங்கால் (பை / தொட்டிச் செடிகள்)'],set:250000,up:150000,start:1,yld:20,pr:25,yu:['thousand plants a year','ஆண்டுக்கு ஆயிரம் செடிகள்'],pu:['₹ profit per plant, wholesale','ஒரு செடிக்கு ₹ (மொத்த விற்பனை)'],nt:['One unit is a 10-cent shade-net nursery with mother plants, bags and mist watering. Sell to garden shops, apartments and online sellers in Chennai.','ஒரு அலகு = 10 சென்ட் நிழல்வலை நாற்றங்கால், தாய்ச் செடிகள், பைகள், பனித்தூவல் பாசனம். சென்னை நர்சரிகள், குடியிருப்புகள், இணைய விற்பனையாளர்களுக்கு விற்கலாம்.']},
- {k:'crossandra',g:'flower',n:['Crossandra (Kanakambaram)','கனகாம்பரம்'],set:70000,up:50000,start:1,yld:0.8,pr:400,nt:['Light flower, high price; picking every other day.','எடை குறைந்த பூ, நல்ல விலை; ஒருநாள் விட்டு ஒருநாள் பறிப்பு.']},
- {k:'marigold',g:'flower',n:['Marigold','சாமந்தி / செண்டுமல்லி'],set:40000,up:40000,start:1,yld:6,pr:40,a:1,nt:['Seasonal; time it for Diwali, Karthigai and Pongal demand.','பருவப் பயிர்; தீபாவளி, கார்த்திகை, பொங்கல் தேவைக்கு ஏற்ப நடவு செய்யவும்.']}
+ {k:'moringa',g:'tree',n:['Moringa (drumstick) PKM 1','முருங்கை PKM 1'],set:55000,dr:25000,lb:12000,up:30000,start:1,yld:8,pr:22,nt:['Pods in 6–8 months; the quickest earning tree crop.','6–8 மாதங்களில் காய்; விரைவில் வருமானம் தரும் மரப் பயிர்.']},
+ {k:'lime',g:'tree',n:['Acid lime PKM 1','எலுமிச்சை PKM 1'],set:70000,dr:22000,lb:18000,up:30000,start:3,yld:5,pr:30,nt:['Needs fresh borewell water; does badly with salty water.','நல்ல ஆழ்துளைக் கிணற்று நீர் தேவை; உப்பு நீரில் சரியாக வளராது.']},
+ {k:'guava',g:'tree',n:['Guava (Lucknow 49, high density)','கொய்யா (லக்னோ 49, அடர் நடவு)'],set:95000,dr:30000,lb:25000,up:40000,start:2,yld:7,pr:22,nt:['Prune after each harvest to keep trees small and fruiting.','ஒவ்வொரு அறுவடைக்குப் பின்னும் கவாத்து செய்தால் மரம் சிறியதாகவும் நன்கு காய்க்கும்.']},
+ {k:'custard',g:'tree',n:['Custard apple Balanagar','சீத்தாப்பழம் பாலாநகர்'],set:55000,dr:22000,lb:15000,up:20000,start:3,yld:3.5,pr:40,nt:['Very drought hardy; goats do not eat it.','வறட்சியை நன்கு தாங்கும்; ஆடுகள் தின்னாது.']},
+ {k:'amla',g:'tree',n:['Amla NA 7','நெல்லி NA 7'],set:50000,dr:20000,lb:14000,up:20000,start:4,yld:5,pr:20,nt:['Grows on poor, slightly salty soil; sells to juice and pickle makers.','வளமற்ற, சற்று உப்பான மண்ணிலும் வளரும்; ஜூஸ், ஊறுகாய் நிறுவனங்களுக்கு விற்கலாம்.']},
+ {k:'mango',g:'tree',n:['Mango (Banganapalli, Imam Pasand)','மா (பங்கனப்பள்ளி, இமாம் பசந்த்)'],set:90000,dr:25000,lb:22000,up:30000,start:4,yld:5,pr:30,nt:['High-density planting at 5 m × 5 m gets fruit sooner.','5 மீ × 5 மீ அடர் நடவில் சீக்கிரம் காய்க்கும்.']},
+ {k:'cashew',g:'tree',n:['Cashew VRI 3','முந்திரி VRI 3'],set:40000,dr:18000,lb:12000,up:15000,start:3,yld:0.5,pr:110,nt:['Made for sandy soil; very low upkeep. Price is for raw nuts.','மணல் நிலத்துக்கு ஏற்றது; பராமரிப்பு மிகக் குறைவு. விலை முந்திரிக் கொட்டைக்கு.']},
+ {k:'tamarind',g:'tree',n:['Tamarind PKM 1 (grafted)','புளி PKM 1 (ஒட்டுக் கன்று)'],set:35000,dr:15000,lb:10000,up:12000,start:5,yld:2,pr:60,nt:['Lives 60+ years; almost no water once grown.','60 ஆண்டுகளுக்கு மேல் வாழும்; வளர்ந்த பின் நீர் அதிகம் தேவையில்லை.']},
+ {k:'coconut',g:'tree',n:['Coconut ECT (for comparison)','தென்னை ECT (ஒப்பீட்டுக்கு)'],set:55000,dr:20000,lb:15000,up:32000,start:6,yld:5,pr:15,yu:['thousand nuts per acre','ஏக்கருக்கு ஆயிரம் காய்கள்'],pu:['₹ per nut','₹ / காய்'],nt:['Yield here is thousands of nuts and price is per nut.','இங்கு மகசூல் ஆயிரம் காய்களில், விலை ஒரு காய்க்கு.']},
+ {k:'pepper',g:'spice',n:['Black pepper (Panniyur 1, on coconut or silver oak)','மிளகு (பன்னியூர் 1, தென்னை அல்லது சில்வர் ஓக் மீது)'],set:80000,dr:30000,lb:20000,up:30000,start:3,yld:0.5,pr:600,nt:['Honest note: pepper wants shade and humid air. In Kanchipuram it works only climbing on coconut or silver oak, with drip and mulch. Do not plant in open sun.','உண்மைக் குறிப்பு: மிளகுக்கு நிழலும் ஈரப்பதமான காற்றும் தேவை. காஞ்சிபுரத்தில் தென்னை அல்லது சில்வர் ஓக் மரத்தில் ஏற்றி, சொட்டுநீர், மூடாக்குடன் மட்டுமே வளரும். திறந்த வெயிலில் நட வேண்டாம்.']},
+ {k:'chilli',g:'spice',n:['Chilli for dry chilli (K 1, PKM 1)','மிளகாய், வத்தல் மிளகாய்க்கு (K 1, PKM 1)'],set:60000,dr:0000,lb:30000,up:60000,start:1,yld:1.5,pr:150,a:1,nt:['Seasonal crop, replanted every year; yield is dry chilli.','பருவப் பயிர், ஒவ்வொரு ஆண்டும் நடவு; மகசூல் வத்தல் மிளகாய்.']},
+ {k:'curry',g:'herb',n:['Curry leaf (Senkambu)','கறிவேப்பிலை (செங்காம்பு)'],set:60000,dr:25000,lb:15000,up:30000,start:1,yld:8,pr:20,nt:['Cut every 3–4 months; steady sale to Chennai markets and exporters.','3–4 மாதத்துக்கு ஒருமுறை அறுவடை; சென்னை சந்தைகளுக்கும் ஏற்றுமதியாளர்களுக்கும் தொடர் விற்பனை.']},
+ {k:'aloe',g:'herb',n:['Aloe vera','கற்றாழை'],set:50000,dr:15000,lb:10000,up:20000,start:1,yld:15,pr:6,nt:['Grows on poor sandy land; sign a buy-back deal with a herbal company first.','வளமற்ற மணல் நிலத்தில் வளரும்; முதலில் மூலிகை நிறுவனத்துடன் திரும்ப வாங்கும் ஒப்பந்தம் செய்யவும்.']},
+ {k:'jasmine',g:'flower',n:['Jasmine (Gundumalli)','மல்லிகை (குண்டுமல்லி)'],set:100000,dr:35000,lb:25000,up:70000,start:1,yld:1.5,pr:250,nt:['Daily picking needs family or hired labour. Prices swing from ₹150 to over ₹1,000 a kg by season and festivals.','தினமும் பூ பறிக்க ஆட்கள் தேவை. பருவம், திருவிழாவைப் பொறுத்து கிலோ ₹150 முதல் ₹1,000-க்கு மேல் வரை மாறும்.']},
+ {k:'rose',g:'flower',n:['Rose for garlands (Edward / Panneer rose)','மாலை ரோஜா (எட்வர்ட் / பன்னீர் ரோஜா)'],set:120000,dr:35000,lb:30000,up:60000,start:1,yld:3,pr:80,nt:['Flowers from month 6; sells to temples, garland makers and Koyambedu market.','6-ம் மாதம் முதல் பூக்கும்; கோயில்கள், மாலைக் கடைகள், கோயம்பேடு சந்தைக்கு விற்கலாம்.']},
+ {k:'rosenursery',g:'flower',u:'unit',n:['Small rose plants nursery (potted saplings)','சிறிய ரோஜாச் செடி நாற்றங்கால் (பை / தொட்டிச் செடிகள்)'],set:250000,dr:30000,lb:50000,up:150000,start:1,yld:20,pr:25,yu:['thousand plants a year','ஆண்டுக்கு ஆயிரம் செடிகள்'],pu:['₹ profit per plant, wholesale','ஒரு செடிக்கு ₹ (மொத்த விற்பனை)'],nt:['One unit is a 10-cent shade-net nursery with mother plants, bags and mist watering. Sell to garden shops, apartments and online sellers in Chennai.','ஒரு அலகு = 10 சென்ட் நிழல்வலை நாற்றங்கால், தாய்ச் செடிகள், பைகள், பனித்தூவல் பாசனம். சென்னை நர்சரிகள், குடியிருப்புகள், இணைய விற்பனையாளர்களுக்கு விற்கலாம்.']},
+ {k:'crossandra',g:'flower',n:['Crossandra (Kanakambaram)','கனகாம்பரம்'],set:70000,dr:25000,lb:20000,up:50000,start:1,yld:0.8,pr:400,nt:['Light flower, high price; picking every other day.','எடை குறைந்த பூ, நல்ல விலை; ஒருநாள் விட்டு ஒருநாள் பறிப்பு.']},
+ {k:'marigold',g:'flower',n:['Marigold','சாமந்தி / செண்டுமல்லி'],set:40000,dr:0000,lb:20000,up:40000,start:1,yld:6,pr:40,a:1,nt:['Seasonal; time it for Diwali, Karthigai and Pongal demand.','பருவப் பயிர்; தீபாவளி, கார்த்திகை, பொங்கல் தேவைக்கு ஏற்ப நடவு செய்யவும்.']}
+];
+const OWN=[
+ ['In a TNAU one-acre coconut sheet, ₹50,000 of the ₹56,169 starting cost was the land itself. Planting was only about ₹6,200 at the prices of that time.','TNAU-இன் ஒரு ஏக்கர் தென்னைக் கணக்கில், ₹56,169 தொடக்கச் செலவில் ₹50,000 நிலத்தின் விலை மட்டுமே. நடவுச் செலவு அன்றைய விலையில் சுமார் ₹6,200 தான்.'],
+ ['At our 2026 estimates, one acre of coconut needs about ₹55,000 with everything bought, ₹35,000 if drip is free, and ₹20,000 if your family also does the work.','எங்கள் 2026 மதிப்பீட்டில், ஒரு ஏக்கர் தென்னைக்கு அனைத்தும் வாங்கினால் சுமார் ₹55,000; சொட்டுநீர் இலவசம் என்றால் ₹35,000; குடும்பத்தினரே வேலையும் செய்தால் ₹20,000.'],
+ ['You can start with a quarter acre, then use the first income to plant the rest.','கால் ஏக்கரில் தொடங்கி, முதல் வருமானத்தைக் கொண்டு மீதியை நடலாம்.']
 ];
 const BEFORE=[
  ['Get a soil and water test at the Kanchipuram soil testing lab. Salty borewell water rules out guava, lime, pepper and roses.','காஞ்சிபுரம் மண் பரிசோதனை நிலையத்தில் மண், நீர் பரிசோதனை செய்யவும். உப்பு நீர் இருந்தால் கொய்யா, எலுமிச்சை, மிளகு, ரோஜா வேண்டாம்.'],
@@ -445,12 +464,15 @@ function coconut(){
  $('cstats').innerHTML=CSTATS.map(([a,b])=>`<div><span>${t(a)}</span><b>${t(b)}</b></div>`).join('');
 }
 let grp=store.grp||'all';
+const have=store.have||{};
+const setOf=c=>c.set-(have.drip?c.dr:0)-(have.fam?c.lb:0),upOf=c=>c.up*(have.fam?.5:1);
 function crops(){
  $('chips').innerHTML=G.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${grp===k}">${t(n)}</button>`).join('');
  const list=C.filter(c=>grp==='all'||c.g===grp),cur=$('crop').value;
  $('crop').innerHTML=list.map(c=>`<option value="${c.k}">${t(c.n)}</option>`).join('');
  if(list.some(c=>c.k===cur))$('crop').value=cur;
- $('ctable').tBodies[0].innerHTML=list.map(c=>`<tr><td><strong>${t(c.n)}</strong>${c.u?`<br><span class="note">${L?'ஒரு நாற்றங்கால் அலகுக்கு':'per nursery unit'}</span>`:''}</td><td>${c.a?`${inr(c.up)} ${L?'ஒவ்வொரு பருவமும்':'every season'}`:`${inr(c.set)} + ${inr(c.up)}${L?' / ஆண்டு':' a year'}`}</td><td>${c.a?(L?'அதே ஆண்டு':'same year'):yr(c.start)}</td><td><strong style="color:var(--leaf)">${inr(c.yld*1000*c.pr-c.up)}</strong></td></tr>`).join('');
+ $('ctable').tBodies[0].innerHTML=list.map(c=>`<tr><td><strong>${t(c.n)}</strong>${c.u?`<br><span class="note">${L?'ஒரு நாற்றங்கால் அலகுக்கு':'per nursery unit'}</span>`:''}</td><td>${c.a?`${inr(upOf(c))} ${L?'ஒவ்வொரு பருவமும்':'every season'}`:`${inr(setOf(c))} + ${inr(upOf(c))}${L?' / ஆண்டு':' a year'}`}</td><td>${c.a?(L?'அதே ஆண்டு':'same year'):yr(c.start)}</td><td><strong style="color:var(--leaf)">${inr(c.yld*1000*c.pr-upOf(c))}</strong></td></tr>`).join('');
+ $('own').innerHTML=OWN.map(x=>`<li>${t(x)}</li>`).join('');
  const b=$('before');b.innerHTML=BEFORE.map(x=>`<li>${t(x)}</li>`).join('');
 }
 function labels(c){
@@ -463,11 +485,14 @@ function drawD(){
  const c=C.find(x=>x.k===$('crop').value)||C[0],a=+$('acres').value||0,p=+$('price').value||0,y=+$('yield').value||0;
  labels(c);$('cropnote').textContent=t(c.nt);
  const full=y*1000*p*a;let cum=0,be=0;const rows=[];
- for(let n=1;n<=10;n++){const k=c.a?1:n<c.start?0:n===c.start?.5:n===c.start+1?.75:1;const cost=(n===1?c.set:c.up)*a;cum+=full*k-cost;if(!be&&cum>=0)be=n;rows.push([n,cum])}
+ for(let n=1;n<=10;n++){const k=c.a?1:n<c.start?0:n===c.start?.5:n===c.start+1?.75:1;const cost=(n===1?setOf(c):upOf(c))*a;cum+=full*k-cost;if(!be&&cum>=0)be=n;rows.push([n,cum])}
  const mx=Math.max(...rows.map(r=>Math.abs(r[1])),1);
  $('years').innerHTML=rows.map(([n,v])=>{const w=Math.abs(v)/mx*50;return`<div class="yr"><span>${L?`${n}-ம் ஆண்டு`:`Year ${n}`}</span><div class="bar"><i style="${v<0?`right:50%;width:${w}%;background:var(--acc)`:`left:50%;width:${w}%;background:var(--leaf)`}"></i><i style="left:50%;width:2px;background:var(--ink);opacity:.4"></i></div><span class="v ${v<0?'neg':''}">${inr(v)}</span></div>`}).join('');
  const unit=c.u?t(U.unit):t(U.acre);
- $('dstats').innerHTML=`<div><span>${L?`அமைப்புச் செலவு (${a} ${unit})`:`Setup for ${a} ${unit}${a==1||c.u?'':'s'}`}</span><b>${inr(c.set*a)}</b></div><div><span>${L?'முழு மகசூலில் ஆண்டு வருமானம்':'Income at full yield, per year'}</span><b>${inr(full-c.up*a)}</b></div><div><span>${L?'முதலீடு திரும்புவது':'Money back by'}</span><b class="${be?'':'neg'}">${be?yr(be):(L?'10 ஆண்டுகளில் இல்லை':'not in 10 years')}</b></div>`;
+ $('dstats').innerHTML=`<div><span>${L?`அமைப்புச் செலவு (${a} ${unit})`:`Setup for ${a} ${unit}${a==1||c.u?'':'s'}`}</span><b>${inr(setOf(c)*a)}</b></div><div><span>${L?'முழு மகசூலில் ஆண்டு வருமானம்':'Income at full yield, per year'}</span><b>${inr(full-upOf(c)*a)}</b></div><div><span>${L?'முதலீடு திரும்புவது':'Money back by'}</span><b class="${be?'':'neg'}">${be?yr(be):(L?'10 ஆண்டுகளில் இல்லை':'not in 10 years')}</b></div>`;
+ const pt=[[c.set-c.dr-c.lb,'var(--leaf)',L?'கன்று / விதை, உரம், பிற பொருட்கள்':'Plants or seed, manure, materials'],[have.drip?0:c.dr,'var(--sea)',L?'சொட்டுநீர்':'Drip'],[have.fam?0:c.lb,'#e0a52f',L?'கூலி':'Hired labour']].filter(x=>x[0]>0);
+ $('parts').innerHTML=pt.map(([v,k])=>`<i style="width:${v/setOf(c)*100}%;background:${k}"></i>`).join('');
+ $('partsL').innerHTML=pt.map(([v,k,n])=>`<span style="--c:${k}">${n}: ${inr(v*a)}</span>`).join(' ');
  store.d={crop:c.k,acres:$('acres').value,price:$('price').value,yield:$('yield').value};save();
 }
 function exportSec(){
@@ -501,6 +526,7 @@ $('lang').addEventListener('click',()=>{L=L?0:1;store.lang=L?'ta':'en';save();re
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;store.grp=grp;crops();setCrop($('crop').value);$('chips').querySelector(`[data-g="${grp}"]`).focus()});
 $('crop').addEventListener('change',e=>setCrop(e.target.value));
 ['acres','price','yield'].forEach(i=>$(i).addEventListener('input',drawD));
+[['hDrip','drip'],['hFam','fam']].forEach(([i,k])=>{$(i).checked=!!have[k];$(i).addEventListener('change',e=>{have[k]=e.target.checked;store.have=have;crops();drawD()})});
 $('steps').addEventListener('change',e=>{const i=+e.target.id.slice(2);store.s[i]=e.target.checked;save();drawSteps();$('st'+i).focus()});
 $('prod').addEventListener('change',e=>setProd(e.target.value));
 xf.forEach(f=>$(f).addEventListener('input',drawX));
