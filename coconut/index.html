@@ -31,9 +31,9 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{color:inherit;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 nav a[aria-current=page]{background:light-dark(#fff,#0f1d18);color:var(--leaf)}
 .hero{position:relative;background:linear-gradient(light-dark(#fbd9a0,#1b2d3a),light-dark(#fdf0d2,#263b3f))}
-.hero svg{display:block;width:100%;height:clamp(200px,34vw,380px)}
-.hero .cap{position:absolute;left:max(5vw,16px);top:clamp(16px,3vw,40px);max-width:min(560px,70%)}
-.hero .cap p{font-size:clamp(15px,1.8vw,18px);color:light-dark(#3b3a2a,#d8dccf);margin:.5em 0 0}
+.hero svg{display:block;width:100%;height:auto;aspect-ratio:1200/280;min-height:150px}
+.hero .cap{padding:clamp(24px,3.5vw,44px) max(5vw,16px) 8px}.hero h1{max-width:22em}
+.hero .cap p{max-width:60ch;font-size:clamp(15px,1.8vw,18px);color:light-dark(#3b3a2a,#d8dccf);margin:.5em 0 0}
 section[hidden]{display:none}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -79,7 +79,8 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 :root[lang=ta] h1{font-size:clamp(26px,4.2vw,40px)}:root[lang=ta] h2{font-size:clamp(21px,3vw,30px)}
 footer{background:var(--leaf);color:light-dark(#fff,#0f1d18);font-size:14px}
 footer a{color:inherit}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.hero .cap{max-width:92%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(max-width:1000px){.hero svg text{display:none}}
 @media(prefers-reduced-motion:no-preference){.sway{transform-origin:bottom;animation:sw 6s ease-in-out infinite alternate}@keyframes sw{to{transform:rotate(1.6deg)}}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -95,35 +96,35 @@ footer a{color:inherit}
 </div></header>
 
 <div class="hero">
- <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <div class="cap"><div class="wrap"><h1 data-t="h1">Coconut, dry plants and UAE export</h1><p data-t="lede">Which coconut to plant in sandy soil, what dry-land crops cost to start, and how to ship rice and oil to the UAE.</p></div></div>
+ <svg viewBox="0 100 1200 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8fa8"/><stop offset="1" stop-color="#0d5f78"/></linearGradient>
    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd49a"/><stop offset="1" stop-color="#d6b46c"/></linearGradient>
    <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#8a5d33"/><stop offset="1" stop-color="#5d3c1f"/></linearGradient>
   </defs>
-  <circle cx="980" cy="120" r="58" fill="#f7b545"/><circle cx="980" cy="120" r="82" fill="#f7b545" opacity=".22"/>
+  <circle cx="1050" cy="206" r="52" fill="#f7b545"/><circle cx="1050" cy="206" r="74" fill="#f7b545" opacity=".22"/>
   <rect x="0" y="238" width="1200" height="60" fill="url(#sea)"/>
   <path d="M0 250h1200" stroke="#9fd6e2" stroke-width="2" opacity=".5"/>
   <g transform="translate(760 205)">
-   <path d="M0 28h190l-18 22H14z" fill="#1d3640"/>
+   <path d="M0 28h190l-18 22H14z" fill="#7a3b2e"/>
    <rect x="22" y="6" width="30" height="22" fill="#c8431f"/><rect x="54" y="6" width="30" height="22" fill="#2d6a38"/><rect x="86" y="6" width="30" height="22" fill="#e0a52f"/><rect x="118" y="10" width="30" height="18" fill="#0d6680"/>
    <rect x="150" y="-10" width="22" height="38" fill="#e8e3d4"/><rect x="156" y="-4" width="10" height="5" fill="#1d3640"/>
   </g>
-  <text x="836" y="278" font-family="Catamaran,sans-serif" font-size="15" fill="#dff1f5" data-t="svgShip">Chennai port to UAE</text>
   <path d="M0 290 C200 262 380 282 560 276 S900 268 1200 286 V380 H0z" fill="url(#sand)"/>
   <path d="M0 330 C240 312 520 334 760 322 S1060 318 1200 330 V380 H0z" fill="#c99f56" opacity=".55"/>
-  <g transform="translate(150 316)"><ellipse cx="10" cy="4" rx="80" ry="10" fill="#7a5a2a" opacity=".25"/>
+  <g transform="translate(150 316) scale(.68)"><ellipse cx="10" cy="4" rx="80" ry="10" fill="#7a5a2a" opacity=".25"/>
    <g class="sway"><path d="M0 0 C6 -80 20 -150 48 -214" stroke="url(#trunk)" stroke-width="16" fill="none" stroke-linecap="round"/>
    <g transform="translate(48 -214)" fill="#2d6a38"><path d="M0 0 C-50 -30 -110 -10 -140 30 C-100 0 -50 -6 0 0z"/><path d="M0 0 C40 -40 110 -30 140 10 C100 -14 50 -12 0 0z"/><path d="M0 0 C-10 -50 -60 -80 -100 -70 C-60 -60 -20 -40 0 0z"/><path d="M0 0 C20 -54 80 -76 110 -60 C70 -54 30 -30 0 0z" fill="#3f8a4b"/><path d="M0 0 C-30 10 -70 50 -76 96 C-50 50 -24 20 0 0z" fill="#245a2e"/><path d="M0 0 C30 10 70 46 80 90 C54 50 28 22 0 0z" fill="#245a2e"/><circle cx="-8" cy="8" r="9" fill="#8a6a1e"/><circle cx="8" cy="10" r="9" fill="#6f5416"/><circle cx="0" cy="18" r="9" fill="#9a7a2a"/></g></g></g>
-  <g transform="translate(330 300) scale(.72)"><g class="sway"><path d="M0 0 C-4 -80 -14 -150 -36 -214" stroke="url(#trunk)" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <g transform="translate(320 302) scale(.5)"><g class="sway"><path d="M0 0 C-4 -80 -14 -150 -36 -214" stroke="url(#trunk)" stroke-width="16" fill="none" stroke-linecap="round"/>
    <g transform="translate(-36 -214)" fill="#3f8a4b"><path d="M0 0 C-50 -30 -110 -10 -140 30 C-100 0 -50 -6 0 0z"/><path d="M0 0 C40 -40 110 -30 140 10 C100 -14 50 -12 0 0z"/><path d="M0 0 C-10 -50 -60 -80 -100 -70 C-60 -60 -20 -40 0 0z"/><path d="M0 0 C-30 10 -70 50 -76 96 C-50 50 -24 20 0 0z" fill="#2d6a38"/><path d="M0 0 C30 10 70 46 80 90 C54 50 28 22 0 0z" fill="#2d6a38"/><circle cx="-6" cy="10" r="10" fill="#8a6a1e"/><circle cx="10" cy="10" r="10" fill="#6f5416"/></g></g></g>
   <g transform="translate(540 306)"><path d="M0 0 C-2 -20 2 -34 0 -48" stroke="#3e5a26" stroke-width="3" fill="none"/><path d="M0 -30 c-12 -4 -16 4 -18 8 M0 -22 c12 -4 16 4 18 8" stroke="#3e5a26" stroke-width="3" fill="none"/><circle cx="0" cy="-54" r="9" fill="#d23a5b"/><circle cx="-3" cy="-56" r="4" fill="#f07b93"/></g>
   <g transform="translate(575 308)"><path d="M0 0 C0 -16 0 -26 0 -38" stroke="#3e5a26" stroke-width="3"/><circle cx="0" cy="-42" r="8" fill="#e8577a"/><circle cx="-14" cy="-26" r="6" fill="#fff6e8"/><circle cx="14" cy="-30" r="6" fill="#fff6e8"/></g>
   <g transform="translate(640 306)" fill="#6e8f3f"><circle cx="0" cy="-34" r="26"/><rect x="-4" y="-14" width="8" height="18" fill="#6a4a26"/></g>
   <g transform="translate(700 310)" fill="#4f7a34"><circle cx="0" cy="-28" r="20"/><rect x="-3" y="-12" width="6" height="14" fill="#6a4a26"/></g>
-  <text x="610" y="334" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="15" fill="#5a4316" data-t="svgDry">dry-land plants</text>
+  <text x="610" y="334" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="15" fill="#3d2c0c" data-t="svgDry">dry-land plants</text>
+  <text x="900" y="334" text-anchor="middle" font-family="Catamaran,sans-serif" font-size="15" fill="#3d2c0c" data-t="svgShip">Chennai port to UAE</text>
  </svg>
- <div class="cap"><h1 data-t="h1">Coconut, dry plants and UAE export</h1><p data-t="lede">Which coconut to plant in sandy soil, what dry-land crops cost to start, and how to ship rice and oil to the UAE.</p></div>
 </div>
 
 <!-- COCONUT -->
